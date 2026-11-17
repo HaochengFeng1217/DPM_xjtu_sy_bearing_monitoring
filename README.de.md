@@ -1,0 +1,29 @@
+# Zustandsüberwachung von Wälzlagern mit XJTU-SY
+
+[![English](figures/languages/en.svg)](README.md) [![Deutsch](figures/languages/de-active.svg)](README.de.md) [![中文](figures/languages/zh.svg)](README.zh-CN.md)
+
+HSBI · Kursprojekt in Diagnose und Predictive Maintenance
+
+Dieses Projekt untersucht anhand der Schwingungsmessungen von XJTU-SY zwei Fragen: **Wann tritt eine anhaltende Anomalie auf? Wie viel Zeit bleibt mit den bis dahin vorliegenden Messungen voraussichtlich bis zum Versuchsende?**
+
+## Projektstand
+
+Der aufbereitete Datensatz umfasst **616 Messungen von fünf Lagern bei 35 Hz und 12 kN**. Für jede Messung werden RMS, Kurtosis und die Leistung im Frequenzband von 1 bis 5 kHz für den horizontalen und vertikalen Schwingungskanal berechnet. Die Grafik zeigt die RMS-Verläufe aller fünf Lager. Die Punkte markieren die letzten Messungen, keine Alarme.
+
+![Horizontale und vertikale RMS-Verläufe für fünf Lager](figures/rms_all_bearings.png)
+
+| Phase | Stand | Notebook oder Dokumentation |
+|---|---|---|
+| Datenaufbereitung und Merkmale | Abgeschlossen | [Daten und Merkmale](notebooks/01_data_and_features.de.ipynb) · [Datenwörterbuch](docs/data-dictionary.de.md) |
+| Anomalieerkennung | Versuchsplan | [RMS-Baseline und selbstorganisierende Karte (SOM)](notebooks/02_anomaly_detection.de.ipynb) |
+| Restnutzungsdauer (RUL) | Versuchsplan | [Median als Baseline und Vergleich von Zustandsverläufen](notebooks/03_rul.de.ipynb) |
+
+## Einrichtung und Zusammenarbeit
+
+1. Entpacke `features.csv`, `folds.csv` und `endpoints.csv` aus dem gemeinsamen Datenpaket nach `data/`. Das Repository enthält weder die CSV-Dateien noch die Rohdaten. Wenn du den Originaldatensatz hast, kannst du die Dateien nach der Installation der Abhängigkeiten mit `python scripts/extract_features.py /path/to/35Hz12kN --out data` neu erzeugen.
+2. Führe im Repository-Verzeichnis `python -m pip install -r requirements.txt` und danach `jupyter lab` aus.
+3. Beginne mit Notebook 01. Entwickelt für Anomalieerkennung und RUL jeweils in einem eigenen Branch. Fügt ausführbaren Code, die wichtigsten Abbildungen und eine kurze Interpretation hinzu. Startet vor dem Zusammenführen den Kernel neu und führt alle Zellen aus.
+
+Beide Experimente verwenden dieselbe Aufteilung: Pro Falte dienen vier Lager zum Training und ein Lager zum Test. Vorverarbeitung und Schwellenwerte werden ausschließlich anhand der Trainingsdaten festgelegt. Die RUL wird anhand der letzten Messung jedes Versuchs bewertet. Der erste Anomaliealarm belegt keinen Ausfallzeitpunkt. Da wir nur eine Betriebsbedingung betrachten, lassen sich die Ergebnisse nicht ohne weitere Prüfung auf andere Bedingungen übertragen.
+
+Quellen: [Dokumentation zum XJTU-SY-Datensatz](https://biaowang.tech/xjtu-sy-bearing-datasets/) · [Originalpublikation](https://doi.org/10.1109/TR.2018.2882682)

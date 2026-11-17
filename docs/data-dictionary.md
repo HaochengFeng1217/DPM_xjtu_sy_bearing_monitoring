@@ -1,5 +1,7 @@
 # XJTU-SY data dictionary (35 Hz / 12 kN)
 
+**English** · [Deutsch](data-dictionary.de.md) · [中文](data-dictionary.zh-CN.md)
+
 The analysis dataset covers all five bearings under this operating condition. Use it for both experiments. The earlier three-bearing sample was only for testing the workflow.
 
 | File | Contents and purpose |

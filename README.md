@@ -1,5 +1,7 @@
 # XJTU-SY Bearing Monitoring
 
+[![English](figures/languages/en-active.svg)](README.md) [![Deutsch](figures/languages/de.svg)](README.de.md) [![中文](figures/languages/zh.svg)](README.zh-CN.md)
+
 HSBI course project in Diagnostics and Predictive Maintenance
 
 This project uses vibration measurements from XJTU-SY rolling bearings to answer two questions: **When does a sustained anomaly appear? Given the measurements available now, how much time remains until the end of the test?**
