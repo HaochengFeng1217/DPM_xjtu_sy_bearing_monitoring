@@ -1,37 +1,35 @@
-# XJTU-SY · 正式数据交接（35 Hz / 12 kN）
+# XJTU-SY data dictionary (35 Hz / 12 kN)
 
-本版覆盖该工况的全部 5 只轴承，供异常检测（B）和剩余寿命（C）共用。三轴承版仅用于联调。
+The analysis dataset covers all five bearings under this operating condition. Use it for both experiments. The earlier three-bearing sample was only for testing the workflow.
 
-## 文件
-
-| 文件 | 用途 |
+| File | Contents and purpose |
 |---|---|
-| features.csv | 616 行，每行是一只轴承的一次振动测量。保留与样例相同的前五列。 |
-| folds.csv | 长表，每行一个折中的一个轴承，`role` 为 `train` 或 `test`。共 5 折，每折 4 只训练、1 只测试。 |
-| endpoints.csv | 每只轴承的测量次数、最后一条记录索引、相对第一条记录的终点分钟数、作者报告的损伤部位。仅供标签、评分及案例解释。 |
-| data_quality.csv | 按轴承记录预期、实际和通过检查的源文件数量。 |
-| rms_all_bearings.png | 水平和垂直 RMS 的全程对比；圆点是各试验最后一条记录，不是报警时刻。 |
-| extract_features.py | 从原始 CSV 复现所有表和图。 |
+| `features.csv` | 616 rows, one vibration measurement per row. The first five columns match the earlier sample. |
+| `folds.csv` | One row per bearing per fold, with `role` set to `train` or `test`. Each of the five folds has four training bearings and one test bearing. |
+| `endpoints.csv` | Measurement count, final measurement index, final time relative to the first measurement, and the reported damaged component for each bearing. Use for target construction, scoring, and case interpretation. |
+| `data_quality.csv` | Expected, observed, and validated source file counts by bearing. |
+| `rms_all_bearings.png` | Full horizontal and vertical RMS trajectories. The dots mark the final records, not alarms. |
+| `extract_features.py` | Recreates the tables and plot from the original CSVs. |
 
-## 特征和时间
+## Features and time
 
-- `bearing_id`、`condition` 是标识。`measurement_idx` 从 0 起对应原始 `1.csv`；文件按编号排序。作者说明记录间隔为 1 分钟，故 `elapsed_minutes = measurement_idx × 1`。
-- `rms_horizontal/vertical`：各方向原始信号的平方均值开根，保留原始量纲。所有计算用原始信号，未在单个窗口内做标准化。
-- `kurtosis_horizontal/vertical`：各方向中心四阶矩除以方差平方，即 Pearson 峰度（不减 3）。对尖峰和冲击敏感，无量纲。
-- `bandpower_1_5khz_horizontal/vertical`：各方向去均值、乘 Hann 窗后，用单边实数 FFT 统计 [1, 5) kHz 的平均平方功率，按窗能量校正，单位为原始信号量纲的平方。该固定宽频带仅作探索性特征，不等于某种故障特征频率。25.6 kHz 是每个振动窗口内部的采样率，不能与每分钟一次的记录间隔混淆。
+- `bearing_id` and `condition` identify the bearing and operating condition. `measurement_idx` starts at zero and corresponds to source file `1.csv` for the first record. Files are sorted numerically. The measurements are one minute apart, so `elapsed_minutes` has the same numerical value as `measurement_idx`.
+- `rms_horizontal` and `rms_vertical`: square root of the mean squared raw signal in each channel, in the original signal units. No per-window standardization is applied before feature extraction.
+- `kurtosis_horizontal` and `kurtosis_vertical`: fourth central moment divided by the squared variance. This is dimensionless Pearson kurtosis, with no subtraction of 3. It is sensitive to spikes and impacts.
+- `bandpower_1_5khz_horizontal` and `bandpower_1_5khz_vertical`: mean-square power in [1, 5) kHz. The signal is demeaned and Hann-windowed, then processed with a one-sided FFT and corrected for window energy. Units are the square of the original signal unit. This fixed band is exploratory and does not identify a specific fault frequency. The 25.6 kHz sample rate applies within each vibration recording; a new recording is taken once per minute.
 
-## B 与 C 接入约定
+## Shared experiment rules
 
-按 `fold_id` 从 `folds.csv` 取训练和测试轴承编号，用编号筛选 `features.csv`。仅使用 RMS、峰度和频带功率六列作为振动特征；不把轴承 ID、试验终点、损伤部位、绝对测量索引送进 SOM。C 可以单独使用相对分钟数计算已运行时间和剩余时间。缩放、阈值、参数选择仅使用当前折训练数据；如需要调参，在当前训练轴承内做验证。
+For each `fold_id`, read train and test bearing IDs from `folds.csv`, then filter `features.csv` by those IDs. Use the six vibration features as model inputs. Keep bearing ID, test endpoints, damaged components, and measurement index out of the SOM inputs. The RUL experiment may use elapsed time to calculate age and remaining time. Fit scaling and thresholds and select model settings on the current training fold only. If tuning is needed, validate within the training bearings.
 
-C 在预测时点仅用该测试轴承截至当时的窗口。预测完成后再用测试轴承的 `end_elapsed_minutes - elapsed_minutes` 评分；最后一次测量的目标 RUL 为 0。官方文件数与公开文献报告的寿命数值不应混作从第一个采样点起的时间：例如 123 条记录按零起点计，末条在第 122 分钟。没有逐时刻故障起点标注，部位标签是试验后的部件观察，不是每条记录的标签。
+At each prediction time, the RUL model may use only the test bearing's observations up to that time. After prediction, calculate the observed target as `end_elapsed_minutes - elapsed_minutes`. The last record has an observed RUL of zero. Published test durations and record counts are distinct from elapsed time measured from the first record: for example, with 123 records, the last is at minute 122 on this time axis. Fault onset is not labeled at every measurement; the component labels describe damage observed after testing.
 
-## 复现
+## Reproduce the dataset
 
-安装 numpy 和 matplotlib。下例的输入是解压后的工况目录，其下应包含 Bearing1_1 至 Bearing1_5：
+Install NumPy and Matplotlib. Pass the extracted operating-condition directory containing `Bearing1_1` through `Bearing1_5`:
 
 ```bash
-python extract_features.py /path/to/XJTU-SY_Bearing_Datasets/35Hz12kN --out output
+python scripts/extract_features.py /path/to/XJTU-SY_Bearing_Datasets/35Hz12kN --out data
 ```
 
-数据与参数：[作者说明及试验表](https://biaowang.tech/xjtu-sy-bearing-datasets/)，原始 ZIP 从 [Hugging Face 镜像](https://huggingface.co/datasets/DavidNguyen/XJTU-SY_Bearing_Datasets/blob/main/XJTU-SY_Bearing_Datasets.zip)按需提取。文献：B. Wang 等，IEEE Transactions on Reliability 69(1), 401–412 (2020)，[DOI 10.1109/TR.2018.2882682](https://doi.org/10.1109/TR.2018.2882682)。
+Sources: [Dataset documentation and test conditions](https://biaowang.tech/xjtu-sy-bearing-datasets/) · [Archive mirror](https://huggingface.co/datasets/DavidNguyen/XJTU-SY_Bearing_Datasets/blob/main/XJTU-SY_Bearing_Datasets.zip) · B. Wang et al., IEEE Transactions on Reliability 69(1), 401–412 (2020), [DOI](https://doi.org/10.1109/TR.2018.2882682).
