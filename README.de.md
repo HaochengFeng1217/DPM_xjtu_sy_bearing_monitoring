@@ -6,6 +6,12 @@ HSBI · Kursprojekt in Diagnose und Predictive Maintenance
 
 Dieses Projekt untersucht anhand der Schwingungsmessungen von XJTU-SY zwei Fragen: **Wann tritt eine anhaltende Anomalie auf? Wie viel Zeit bleibt mit den bis dahin vorliegenden Messungen voraussichtlich bis zum Versuchsende?**
 
+## Team
+
+- Haocheng Feng
+- Sihan Liu
+- Zhenning Yu
+
 ## Projektstand
 
 Der aufbereitete Datensatz umfasst **616 Messungen von fünf Lagern bei 35 Hz und 12 kN**. Für jede Messung werden RMS, Kurtosis und die Leistung im Frequenzband von 1 bis 5 kHz für den horizontalen und vertikalen Schwingungskanal berechnet. Die Grafik zeigt die RMS-Verläufe aller fünf Lager. Die Punkte markieren die letzten Messungen, keine Alarme.
@@ -18,7 +24,15 @@ Der aufbereitete Datensatz umfasst **616 Messungen von fünf Lagern bei 35 Hz un
 | Anomalieerkennung | Versuchsplan | [RMS-Baseline und selbstorganisierende Karte (SOM)](notebooks/02_anomaly_detection.de.ipynb) |
 | Restnutzungsdauer (RUL) | Versuchsplan | [Median als Baseline und Vergleich von Zustandsverläufen](notebooks/03_rul.de.ipynb) |
 
+## Nächste Schritte
+
+- RMS-Baseline und SOM-Erkennung implementieren, einschließlich einer dokumentierten Regel für anhaltende Alarme und einer Interpretation der Merkmalsbeiträge.
+- Die Median-Baseline mit dem Vergleich von Zustandsverläufen vergleichen und den RUL-MAE pro Lager sowie insgesamt angeben.
+- Die Experimente in einem abschließenden Notebook mit reproduzierbaren Ergebnissen und einer Diskussion der Grenzen zusammenführen.
+
 ## Einrichtung und Zusammenarbeit
+
+Verwende eine eigene Python-Umgebung für dieses Projekt. Die englischen Notebooks sind die maßgebliche Implementierung; halte die deutschen und chinesischen Versionen bei Änderungen an Methoden oder Ergebnissen auf demselben Stand.
 
 1. Entpacke `features.csv`, `folds.csv` und `endpoints.csv` aus dem gemeinsamen Datenpaket nach `data/`. Das Repository enthält weder die CSV-Dateien noch die Rohdaten. Wenn du den Originaldatensatz hast, kannst du die Dateien nach der Installation der Abhängigkeiten mit `python scripts/extract_features.py /path/to/35Hz12kN --out data` neu erzeugen.
 2. Führe im Repository-Verzeichnis `python -m pip install -r requirements.txt` und danach `jupyter lab` aus.

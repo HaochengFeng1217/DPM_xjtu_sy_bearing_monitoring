@@ -6,6 +6,12 @@ HSBI · Diagnose und Predictive Maintenance · 课程项目
 
 本项目使用 XJTU-SY 滚动轴承的振动记录，研究两个问题：**何时出现持续的异常变化？根据当前已观测的轨迹，距离本次试验终点还有多久？**
 
+## 小组成员
+
+- Haocheng Feng
+- Sihan Liu
+- Zhenning Yu
+
 ## 目前成果
 
 已整理 **35 Hz / 12 kN 工况的 5 只轴承、616 次测量**。每次测量分别从水平和垂直通道提取 RMS、峰度和 1–5 kHz 频带功率。下图展示五只轴承的 RMS 全程变化；圆点是各自最后一条记录，不是模型给出的报警时刻。
@@ -18,7 +24,15 @@ HSBI · Diagnose und Predictive Maintenance · 课程项目
 | 异常检测 | 待组员接入 | [RMS 基线与 SOM 实验入口](notebooks/02_anomaly_detection.zh-CN.ipynb) |
 | 剩余寿命估计（RUL） | 待组员接入 | [寿命中位数基线与轨迹匹配入口](notebooks/03_rul.zh-CN.ipynb) |
 
+## 下一步
+
+- 实现 RMS 基线与 SOM 检测，明确持续报警规则，并解释各特征对报警的贡献。
+- 对比寿命中位数基线与轨迹匹配，报告每只轴承及总体的 RUL 平均绝对误差（MAE）。
+- 整合为最终 Notebook，保留可复现输出并讨论方法局限。
+
 ## 运行与协作
+
+建议为本项目使用独立的 Python 环境。英文 Notebook 作为主要实现；更新方法和结果时，同步维护德语和中文版本。
 
 1. 把组内正式数据包中的 `features.csv`、`folds.csv`、`endpoints.csv` 解压到 `data/`。CSV 和原始数据不随仓库提交。也可以从作者处获取原始数据，再运行 `python scripts/extract_features.py /path/to/35Hz12kN --out data`。
 2. 在仓库根目录运行 `python -m pip install -r requirements.txt`，然后运行 `jupyter lab`。

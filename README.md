@@ -6,6 +6,12 @@ HSBI course project in Diagnostics and Predictive Maintenance
 
 This project uses vibration measurements from XJTU-SY rolling bearings to answer two questions: **When does a sustained anomaly appear? Given the measurements available now, how much time remains until the end of the test?**
 
+## Team
+
+- Haocheng Feng
+- Sihan Liu
+- Zhenning Yu
+
 ## Project status
 
 The prepared dataset contains **616 measurements from five bearings at 35 Hz and 12 kN**. Each measurement provides RMS, kurtosis, and 1–5 kHz band power for the horizontal and vertical vibration channels. The plot shows the RMS trajectories for all five bearings. The dots mark the final measurements, not alarms.
@@ -18,7 +24,15 @@ The prepared dataset contains **616 measurements from five bearings at 35 Hz and
 | Anomaly detection | Experiment outline | [RMS baseline and self-organizing map (SOM)](notebooks/02_anomaly_detection.ipynb) |
 | Remaining useful life (RUL) | Experiment outline | [Median lifetime baseline and trajectory matching](notebooks/03_rul.ipynb) |
 
+## Next milestones
+
+- Implement the RMS baseline and SOM detector, with a documented sustained-alarm rule and feature-level interpretation.
+- Compare the median lifetime baseline with trajectory matching; report per-bearing and overall RUL MAE.
+- Combine the experiments into one final notebook with reproducible outputs and a discussion of limitations.
+
 ## Setup and collaboration
+
+Use a separate Python environment for this project. English notebooks are the primary implementation; keep the German and Chinese versions aligned when updating methods or results.
 
 1. Extract `features.csv`, `folds.csv`, and `endpoints.csv` from the shared team data package into `data/`. The repository does not contain the CSVs or raw recordings. To regenerate the files from the original dataset, run `python scripts/extract_features.py /path/to/35Hz12kN --out data` after installing the dependencies.
 2. From the repository root, run `python -m pip install -r requirements.txt`, then `jupyter lab`.
