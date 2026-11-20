@@ -8,9 +8,11 @@ HSBI · Diagnose und Predictive Maintenance · 课程项目
 
 ## 小组成员
 
-- Haocheng Feng
-- Sihan Liu
-- Zhenning Yu
+| 成员 | 分工 |
+|---|---|
+| Haocheng Feng | 数据整理、特征提取及最终 Notebook 整合 |
+| Sihan Liu | 异常检测与解释：RMS 基线、SOM 及特征贡献分析 |
+| Zhenning Yu | 剩余寿命估计（RUL）：寿命中位数基线、轨迹匹配及误差分析 |
 
 ## 目前成果
 

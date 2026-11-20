@@ -8,9 +8,11 @@ This project uses vibration measurements from XJTU-SY rolling bearings to answer
 
 ## Team
 
-- Haocheng Feng
-- Sihan Liu
-- Zhenning Yu
+| Member | Responsibility |
+|---|---|
+| Haocheng Feng | Data preparation, feature extraction, and final notebook integration |
+| Sihan Liu | Anomaly detection and interpretation: RMS baseline, SOM, and feature contributions |
+| Zhenning Yu | Remaining useful life (RUL): median lifetime baseline, trajectory matching, and error analysis |
 
 ## Project status
 

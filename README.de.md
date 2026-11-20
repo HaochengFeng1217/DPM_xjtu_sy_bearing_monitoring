@@ -8,9 +8,11 @@ Dieses Projekt untersucht anhand der Schwingungsmessungen von XJTU-SY zwei Frage
 
 ## Team
 
-- Haocheng Feng
-- Sihan Liu
-- Zhenning Yu
+| Mitglied | Aufgaben |
+|---|---|
+| Haocheng Feng | Datenaufbereitung, Merkmalsextraktion und abschließende Zusammenführung der Notebooks |
+| Sihan Liu | Anomalieerkennung und Interpretation: RMS-Baseline, SOM und Merkmalsbeiträge |
+| Zhenning Yu | Restnutzungsdauer (RUL): Median-Baseline, Vergleich von Zustandsverläufen und Fehleranalyse |
 
 ## Projektstand
 
