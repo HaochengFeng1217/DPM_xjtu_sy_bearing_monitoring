@@ -6,7 +6,6 @@ __pycache__/
 raw/
 outputs/
 data/*
-!data/.gitkeep
 !data/README.md
 !data/features.csv
 !data/folds.csv

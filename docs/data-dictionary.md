@@ -1,17 +1,17 @@
 # XJTU-SY data dictionary (35 Hz / 12 kN)
 
-**English** · [Deutsch](data-dictionary.de.md) · [中文](data-dictionary.zh-CN.md)
+[Project home](../README.md) · **English** · [Deutsch](data-dictionary.de.md) · [中文](data-dictionary.zh-CN.md)
 
-The analysis dataset covers all five bearings under this operating condition. Use it for both experiments. The earlier three-bearing sample was only for testing the workflow.
+These four tables cover one operating condition (35 Hz, 12 kN). Both experiments use the same measurements and bearing-level splits.
 
 | File | Contents and purpose |
 |---|---|
-| `features.csv` | 616 rows, one vibration measurement per row. The first five columns match the earlier sample. |
-| `folds.csv` | One row per bearing per fold, with `role` set to `train` or `test`. Each of the five folds has four training bearings and one test bearing. |
-| `endpoints.csv` | Measurement count, final measurement index, final time relative to the first measurement, and the reported damaged component for each bearing. Use for target construction, scoring, and case interpretation. |
-| `data_quality.csv` | Expected, observed, and validated source file counts by bearing. |
-| `rms_all_bearings.png` | Full horizontal and vertical RMS trajectories. The dots mark the final records, not alarms. |
-| `extract_features.py` | Recreates the tables and plot from the original CSVs. |
+| [features.csv](../data/features.csv) | 616 rows, one vibration measurement per row. Includes identifiers, time and six vibration features. |
+| [folds.csv](../data/folds.csv) | One row per bearing per fold, with `role` set to `train` or `test`. Each of the five folds has four training bearings and one test bearing. |
+| [endpoints.csv](../data/endpoints.csv) | Measurement count, final measurement index, final time relative to the first measurement, and the reported damaged component for each bearing. Use for target construction, scoring, and case interpretation. |
+| [data_quality.csv](../data/data_quality.csv) | Expected, observed, and validated source file counts by bearing. |
+| [rms_all_bearings.png](../figures/rms_all_bearings.png) | Full horizontal and vertical RMS trajectories. The dots mark the final records, not alarms. |
+| [extract_features.py](../scripts/extract_features.py) | Recreates the tables and plot from the original CSVs. |
 
 ## Features and time
 
@@ -31,7 +31,7 @@ At each prediction time, the RUL model may use only the test bearing's observati
 Install NumPy and Matplotlib. Pass the extracted operating-condition directory containing `Bearing1_1` through `Bearing1_5`:
 
 ```bash
-python scripts/extract_features.py /path/to/XJTU-SY_Bearing_Datasets/35Hz12kN --out data
+python scripts/extract_features.py /path/to/35Hz12kN --out data --figure figures/rms_all_bearings.png
 ```
 
 Sources: [Dataset documentation and test conditions](https://biaowang.tech/xjtu-sy-bearing-datasets/) · [Archive mirror](https://huggingface.co/datasets/DavidNguyen/XJTU-SY_Bearing_Datasets/blob/main/XJTU-SY_Bearing_Datasets.zip) · B. Wang et al., IEEE Transactions on Reliability 69(1), 401–412 (2020), [DOI](https://doi.org/10.1109/TR.2018.2882682).

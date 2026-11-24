@@ -1,17 +1,17 @@
 # XJTU-SY-Datenwörterbuch (35 Hz / 12 kN)
 
-[English](data-dictionary.md) · **Deutsch** · [中文](data-dictionary.zh-CN.md)
+[English](data-dictionary.md) · [Projektstartseite](../README.de.md) · **Deutsch** · [中文](data-dictionary.zh-CN.md)
 
-Der Datensatz umfasst alle fünf Lager unter dieser Betriebsbedingung und dient beiden Experimenten als Grundlage. Die frühere Stichprobe mit drei Lagern diente zur Prüfung des Ablaufs.
+Der Datensatz umfasst alle fünf Lager unter dieser Betriebsbedingung und dient beiden Experimenten als Grundlage. Beide Experimente verwenden dieselbe Aufteilung nach Lagern.
 
 | Datei | Inhalt und Zweck |
 |---|---|
-| `features.csv` | 616 Zeilen, jeweils eine Schwingungsmessung. Die ersten fünf Spalten entsprechen der früheren Stichprobe. |
-| `folds.csv` | Pro Lager und Falte eine Zeile, mit der Rolle `train` oder `test`. Jede der fünf Falten enthält vier Trainingslager und ein Testlager. |
-| `endpoints.csv` | Anzahl der Messungen, Index und relative Zeit der letzten Messung sowie das gemeldete beschädigte Bauteil je Lager. Dient zur Bildung der Zielwerte, zur Bewertung und zur Fallinterpretation. |
-| `data_quality.csv` | Erwartete, vorhandene und validierte Quelldateien pro Lager. |
-| `rms_all_bearings.png` | Horizontale und vertikale RMS-Verläufe. Die Punkte markieren die letzten Messungen, keine Alarme. |
-| `extract_features.py` | Erstellt Tabellen und Grafik aus den Original-CSV-Dateien. |
+| [features.csv](../data/features.csv) | 616 Zeilen, jeweils eine Schwingungsmessung. Enthält Kennungen, Zeit und sechs Schwingungsmerkmale. |
+| [folds.csv](../data/folds.csv) | Pro Lager und Durchlauf eine Zeile, mit der Rolle `train` oder `test`. Jeder der fünf Durchläufe enthält vier Trainingslager und ein Testlager. |
+| [endpoints.csv](../data/endpoints.csv) | Anzahl der Messungen, Index und relative Zeit der letzten Messung sowie das gemeldete beschädigte Bauteil je Lager. Dient zur Bildung der Zielwerte, zur Bewertung und zur Fallinterpretation. |
+| [data_quality.csv](../data/data_quality.csv) | Erwartete, vorhandene und validierte Quelldateien pro Lager. |
+| [rms_all_bearings.png](../figures/rms_all_bearings.png) | Horizontale und vertikale RMS-Verläufe. Die Punkte markieren die letzten Messungen, keine Alarme. |
+| [extract_features.py](../scripts/extract_features.py) | Erstellt Tabellen und Grafik aus den Original-CSV-Dateien. |
 
 ## Merkmale und Zeitachse
 
@@ -22,7 +22,7 @@ Der Datensatz umfasst alle fünf Lager unter dieser Betriebsbedingung und dient 
 
 ## Gemeinsame Regeln für die Experimente
 
-Lies pro `fold_id` die IDs der Trainings- und Testlager aus `folds.csv` und filtere damit `features.csv`. Verwende die sechs Schwingungsmerkmale als Modelleingaben. Lager-ID, Versuchsende, beschädigtes Bauteil und Messindex gehören nicht in die SOM-Eingaben. Das RUL-Experiment darf für das Alter und die Restzeit die verstrichene Zeit verwenden. Bestimme Skalierung, Schwellenwerte und Modelleinstellungen ausschließlich innerhalb der Trainingsdaten der aktuellen Falte.
+Lies pro `fold_id` die IDs der Trainings- und Testlager aus `folds.csv` und filtere damit `features.csv`. Verwende die sechs Schwingungsmerkmale als Modelleingaben. Lager-ID, Versuchsende, beschädigtes Bauteil und Messindex gehören nicht in die SOM-Eingaben. Das RUL-Experiment darf für das Alter und die Restzeit die verstrichene Zeit verwenden. Bestimme Skalierung, Schwellenwerte und Modelleinstellungen ausschließlich innerhalb der Trainingsdaten des aktuellen Durchlaufs.
 
 Zu jedem Vorhersagezeitpunkt darf das RUL-Modell nur die bis dahin verfügbaren Beobachtungen des Testlagers nutzen. Berechne nach der Vorhersage den beobachteten Zielwert als `end_elapsed_minutes - elapsed_minutes`. Bei der letzten Messung beträgt die beobachtete RUL null. Veröffentlichte Versuchsdauern und die Anzahl der Aufnahmen sind von der Zeit seit der ersten Messung zu unterscheiden: Bei 123 Aufnahmen liegt die letzte auf dieser Zeitachse bei Minute 122. Der Fehlerbeginn ist nicht für jede Messung markiert; die Angabe des beschädigten Bauteils beruht auf der Untersuchung nach dem Versuch.
 
@@ -31,7 +31,7 @@ Zu jedem Vorhersagezeitpunkt darf das RUL-Modell nur die bis dahin verfügbaren 
 Installiere NumPy und Matplotlib. Übergib das entpackte Verzeichnis der Betriebsbedingung, in dem `Bearing1_1` bis `Bearing1_5` liegen:
 
 ```bash
-python scripts/extract_features.py /path/to/XJTU-SY_Bearing_Datasets/35Hz12kN --out data
+python scripts/extract_features.py /path/to/35Hz12kN --out data --figure figures/rms_all_bearings.png
 ```
 
 Quellen: [Datensatz und Versuchsbedingungen](https://biaowang.tech/xjtu-sy-bearing-datasets/) · [Archivkopie](https://huggingface.co/datasets/DavidNguyen/XJTU-SY_Bearing_Datasets/blob/main/XJTU-SY_Bearing_Datasets.zip) · B. Wang et al., IEEE Transactions on Reliability 69(1), 401–412 (2020), [DOI](https://doi.org/10.1109/TR.2018.2882682).

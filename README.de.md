@@ -2,44 +2,44 @@
 
 [![English](figures/languages/en.svg)](README.md) [![Deutsch](figures/languages/de-active.svg)](README.de.md) [![中文](figures/languages/zh.svg)](README.zh-CN.md)
 
-HSBI · Kursprojekt in Diagnose und Predictive Maintenance
+**Wann verändert sich die Schwingung anhaltend, was deutet auf eine mögliche Ursache hin und wie viel Zeit bleibt bis zur letzten Messung?** Dieses HSBI-Kursprojekt zur Diagnose und vorausschauenden Instandhaltung untersucht fünf XJTU-SY-Lager unter einer Betriebsbedingung (35 Hz, 12 kN).
 
-Dieses Projekt untersucht anhand der Schwingungsmessungen von XJTU-SY zwei Fragen: **Wann tritt eine anhaltende Anomalie auf? Wie viel Zeit bleibt mit den bis dahin vorliegenden Messungen voraussichtlich bis zum Versuchsende?**
+[Mit dem Daten-Notebook beginnen](notebooks/01_data_and_features.de.ipynb) · [Vier CSV-Tabellen ansehen](data/) · [Merkmale nachschlagen](docs/data-dictionary.de.md)
 
-## Team
+## Die Daten lesen
 
-| Mitglied | Aufgaben |
-|---|---|
-| Haocheng Feng | Datenaufbereitung, Merkmalsextraktion und abschließende Zusammenführung der Notebooks |
-| Sihan Liu | Anomalieerkennung und Interpretation: RMS-Baseline, SOM und Merkmalsbeiträge |
-| Zhenning Yu | Restnutzungsdauer (RUL): Median-Baseline, Vergleich von Zustandsverläufen und Fehleranalyse |
+Es gibt **616 Aufnahmen** mit jeweils 1,28 Sekunden horizontaler und vertikaler Schwingung. Jede Minute beginnt eine neue Aufnahme. Pro Richtung berechnen wir den Effektivwert (RMS), die Pearson-Kurtosis und die Leistung im Frequenzband von 1 bis 5 kHz. Beide Diagramme haben dieselbe Skala. Ein Punkt markiert die letzte Messung eines Lagers, keinen erkannten Schaden.
 
-## Projektstand
+![Horizontale und vertikale RMS-Verläufe der fünf Lager mit Markierungen an den letzten Messpunkten](figures/rms_all_bearings.png)
 
-Der aufbereitete Datensatz umfasst **616 Messungen von fünf Lagern bei 35 Hz und 12 kN**. Für jede Messung werden RMS, Kurtosis und die Leistung im Frequenzband von 1 bis 5 kHz für den horizontalen und vertikalen Schwingungskanal berechnet. Die Grafik zeigt die RMS-Verläufe aller fünf Lager. Die Punkte markieren die letzten Messungen, keine Alarme.
+## Wer liefert welchen Beitrag?
 
-![Horizontale und vertikale RMS-Verläufe für fünf Lager](figures/rms_all_bearings.png)
-
-| Phase | Stand | Notebook oder Dokumentation |
+| Mitglied | Beitrag | Stand |
 |---|---|---|
-| Datenaufbereitung und Merkmale | Abgeschlossen | [Daten und Merkmale](notebooks/01_data_and_features.de.ipynb) · [Datenwörterbuch](docs/data-dictionary.de.md) |
-| Anomalieerkennung | Versuchsplan | [RMS-Baseline und selbstorganisierende Karte (SOM)](notebooks/02_anomaly_detection.de.ipynb) |
-| Restnutzungsdauer (RUL) | Versuchsplan | [Median als Baseline und Vergleich von Zustandsverläufen](notebooks/03_rul.de.ipynb) |
+| Haocheng Feng | [01 · Daten und Merkmale](notebooks/01_data_and_features.de.ipynb): geprüfte Tabellen, Merkmalsdefinitionen, RMS-Verläufe und fünf Testaufteilungen nach Lager. Führt 02 und 03 nach Vorliegen der Ergebnisse im Abschluss-Notebook zusammen. | Daten bereit; Zusammenführung steht aus |
+| Sihan Liu | [02 · Anomalieerkennung und Diagnose](notebooks/02_anomaly_detection.de.ipynb): RMS-Schwelle und selbstorganisierende Karte (SOM) vergleichen, anhaltenden Alarm definieren und einen Fall anhand der Merkmalsänderungen und des späteren Schadensbefunds erklären. | Versuchsplan |
+| Zhenning Yu | [03 · Restnutzungsdauer (RUL)](notebooks/03_rul.de.ipynb): Median der Laufzeiten im Trainingssatz mit einem Abgleich von Zustandsverläufen vergleichen. Gleiche Vorhersagezeitpunkte verwenden und den MAE je Lager sowie den ungewichteten Mittelwert berichten. | Versuchsplan |
 
-## Nächste Schritte
+Für die Präsentation begleiten wir ein Testlager durch alle drei Teile: **Wann wurde ein Alarm bestätigt, welche Restzeit sagten beide Verfahren zu diesem Zeitpunkt voraus und welche Befunde stützen die Diagnose?** Bleibt der Alarm aus, halten wir das fest. Wir trennen nachträgliche Befunde von den Informationen, die zum Vorhersagezeitpunkt verfügbar waren.
 
-- RMS-Baseline und SOM-Erkennung implementieren, einschließlich einer dokumentierten Regel für anhaltende Alarme und einer Interpretation der Merkmalsbeiträge.
-- Die Median-Baseline mit dem Vergleich von Zustandsverläufen vergleichen und den RUL-MAE pro Lager sowie insgesamt angeben.
-- Die Experimente in einem abschließenden Notebook mit reproduzierbaren Ergebnissen und einer Diskussion der Grenzen zusammenführen.
+## Lokal ausführen
 
-## Einrichtung und Zusammenarbeit
+Im geklonten Repository mit einer eigenen Python-Umgebung:
 
-Verwende eine eigene Python-Umgebung für dieses Projekt. Die englischen Notebooks sind die maßgebliche Implementierung; halte die deutschen und chinesischen Versionen bei Änderungen an Methoden oder Ergebnissen auf demselben Stand.
+```bash
+python -m pip install -r requirements.txt
+python scripts/bearing_data.py
+python -m jupyter lab notebooks/01_data_and_features.de.ipynb
+```
 
-1. Klone oder aktualisiere das Repository. Die [aufbereiteten Daten](docs/data-dictionary.de.md) liegen bereits unter `data/`: [features.csv](data/features.csv), [folds.csv](data/folds.csv) und [endpoints.csv](data/endpoints.csv). Die Notebooks lesen diese Dateien direkt ein. Die Rohmessungen sind nicht enthalten. Nach der Installation der Abhängigkeiten lassen sich die Dateien mit `python scripts/extract_features.py /path/to/35Hz12kN --out data` aus dem Originaldatensatz neu erzeugen.
-2. Führe im Repository-Verzeichnis `python -m pip install -r requirements.txt` und danach `jupyter lab` aus.
-3. Beginne mit Notebook 01. Entwickelt für Anomalieerkennung und RUL jeweils in einem eigenen Branch. Fügt ausführbaren Code, die wichtigsten Abbildungen und eine kurze Interpretation hinzu. Startet vor dem Zusammenführen den Kernel neu und führt alle Zellen aus.
+Die Tabellenprüfung benötigt nur Python. Sie prüft Messschlüssel, Zeitachse, endliche Merkmalswerte, Testaufteilungen, Versuchsenden, Schadensangaben und die dokumentierten Quelldateizahlen. Die Notebooks lesen die mitgelieferten Tabellen; die Rohdaten sind dafür nicht nötig. Die [Anleitung zur Neuberechnung](docs/data-dictionary.de.md) beschreibt die Verarbeitung der Rohdaten. Numerische Tests und Datenprüfungen starten mit `python -m unittest discover -s tests`.
 
-Beide Experimente verwenden dieselbe Aufteilung: Pro Falte dienen vier Lager zum Training und ein Lager zum Test. Vorverarbeitung und Schwellenwerte werden ausschließlich anhand der Trainingsdaten festgelegt. Die RUL wird anhand der letzten Messung jedes Versuchs bewertet. Der erste Anomaliealarm belegt keinen Ausfallzeitpunkt. Da wir nur eine Betriebsbedingung betrachten, lassen sich die Ergebnisse nicht ohne weitere Prüfung auf andere Bedingungen übertragen.
+## Auswertung
 
-Quellen: [Dokumentation zum XJTU-SY-Datensatz](https://biaowang.tech/xjtu-sy-bearing-datasets/) · [Originalpublikation](https://doi.org/10.1109/TR.2018.2882682)
+- **Nach Lager aufteilen.** In jedem Durchlauf dienen vier vollständige Lager zum Training und das fünfte zum Test. Skalierung, Schwellenwerte und Modellparameter ausschließlich anhand der Trainingslager festlegen. Für eine Vorhersage nur bis dahin verfügbare Messungen des Testlagers verwenden.
+- **Versuchsende von den Eingaben trennen.** Zielwert in Minuten: `end_elapsed_minutes - elapsed_minutes`. Bei 123 Aufnahmen liegt die letzte bei Minute 122; ihre Restzeit ist null. Das Ende des Testversuchs erst bei der Bewertung verwenden.
+- **Beobachtung und Diagnose unterscheiden.** Der Befund nach dem Versuch nennt beschädigte Bauteile, aber keinen Schadensbeginn. Eine einzige Betriebsbedingung erlaubt keine Aussage über andere Drehzahlen oder Lasten.
+
+Modelle im englischen Notebook entwickeln, die Übersetzungen nachführen und vor dem Zusammenführen alle Zellen erneut ausführen.
+
+Datensatz: [Dokumentation und Versuchstabelle der Autoren](https://biaowang.tech/xjtu-sy-bearing-datasets/) · [Wang et al., IEEE Transactions on Reliability](https://doi.org/10.1109/TR.2018.2882682).
