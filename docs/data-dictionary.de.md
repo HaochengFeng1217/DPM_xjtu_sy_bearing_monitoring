@@ -12,6 +12,7 @@ Der Datensatz umfasst alle fünf Lager unter dieser Betriebsbedingung und dient 
 | [data_quality.csv](../data/data_quality.csv) | Erwartete, vorhandene und validierte Quelldateien pro Lager. |
 | [rms_all_bearings.png](../figures/rms_all_bearings.png) | Horizontale und vertikale RMS-Verläufe. Die Punkte markieren die letzten Messungen, keine Alarme. |
 | [extract_features.py](../scripts/extract_features.py) | Erstellt Tabellen und Grafik aus den Original-CSV-Dateien. |
+| [bearing_data.py](../scripts/bearing_data.py) | Lädt und prüft die aufbereiteten Tabellen. |
 
 ## Merkmale und Zeitachse
 

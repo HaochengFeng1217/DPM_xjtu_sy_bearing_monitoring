@@ -14,6 +14,7 @@
 | [data_quality.csv](../data/data_quality.csv) | 按轴承记录预期、实际和通过检查的源文件数量。 |
 | [rms_all_bearings.png](../figures/rms_all_bearings.png) | 水平和垂直 RMS 的全程对比；圆点是各试验最后一条记录，不是报警时刻。 |
 | [extract_features.py](../scripts/extract_features.py) | 从原始 CSV 复现所有表和图。 |
+| [bearing_data.py](../scripts/bearing_data.py) | 读取并检查四张预处理数据表。 |
 
 ## 特征和时间
 

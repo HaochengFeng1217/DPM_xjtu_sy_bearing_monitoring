@@ -12,6 +12,7 @@ These four tables cover one operating condition (35 Hz, 12 kN). Both experiments
 | [data_quality.csv](../data/data_quality.csv) | Expected, observed, and validated source file counts by bearing. |
 | [rms_all_bearings.png](../figures/rms_all_bearings.png) | Full horizontal and vertical RMS trajectories. The dots mark the final records, not alarms. |
 | [extract_features.py](../scripts/extract_features.py) | Recreates the tables and plot from the original CSVs. |
+| [bearing_data.py](../scripts/bearing_data.py) | Loads and validates the prepared tables. |
 
 ## Features and time
 
