@@ -7,3 +7,4 @@ raw/
 outputs/
 data/*
 !data/.gitkeep
+!data/XJTU_SY_35Hz12kN_data_v1.zip

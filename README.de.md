@@ -36,7 +36,7 @@ Der aufbereitete Datensatz umfasst **616 Messungen von fünf Lagern bei 35 Hz un
 
 Verwende eine eigene Python-Umgebung für dieses Projekt. Die englischen Notebooks sind die maßgebliche Implementierung; halte die deutschen und chinesischen Versionen bei Änderungen an Methoden oder Ergebnissen auf demselben Stand.
 
-1. Entpacke `features.csv`, `folds.csv` und `endpoints.csv` aus dem gemeinsamen Datenpaket nach `data/`. Das Repository enthält weder die CSV-Dateien noch die Rohdaten. Wenn du den Originaldatensatz hast, kannst du die Dateien nach der Installation der Abhängigkeiten mit `python scripts/extract_features.py /path/to/35Hz12kN --out data` neu erzeugen.
+1. Lade das [aufbereitete Datenpaket als ZIP](data/XJTU_SY_35Hz12kN_data_v1.zip) herunter und entpacke `features.csv`, `folds.csv` und `endpoints.csv` direkt nach `data/`. Git ignoriert die entpackten CSV-Dateien. Die Rohmessungen sind nicht enthalten. Nach der Installation der Abhängigkeiten lassen sich die Dateien mit `python scripts/extract_features.py /path/to/35Hz12kN --out data` aus dem Originaldatensatz neu erzeugen.
 2. Führe im Repository-Verzeichnis `python -m pip install -r requirements.txt` und danach `jupyter lab` aus.
 3. Beginne mit Notebook 01. Entwickelt für Anomalieerkennung und RUL jeweils in einem eigenen Branch. Fügt ausführbaren Code, die wichtigsten Abbildungen und eine kurze Interpretation hinzu. Startet vor dem Zusammenführen den Kernel neu und führt alle Zellen aus.
 
