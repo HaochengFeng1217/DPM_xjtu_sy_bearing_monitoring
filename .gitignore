@@ -7,4 +7,8 @@ raw/
 outputs/
 data/*
 !data/.gitkeep
-!data/XJTU_SY_35Hz12kN_data_v1.zip
+!data/README.md
+!data/features.csv
+!data/folds.csv
+!data/endpoints.csv
+!data/data_quality.csv

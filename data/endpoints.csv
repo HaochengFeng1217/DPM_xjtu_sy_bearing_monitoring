@@ -1,0 +1,6 @@
+bearing_id,condition,n_measurements,end_idx,end_elapsed_minutes,reported_fault_element
+Bearing1_1,35Hz12kN,123,122,122,outer race
+Bearing1_2,35Hz12kN,161,160,160,outer race
+Bearing1_3,35Hz12kN,158,157,157,outer race
+Bearing1_4,35Hz12kN,122,121,121,cage
+Bearing1_5,35Hz12kN,52,51,51,inner race; outer race

@@ -36,7 +36,7 @@ The prepared dataset contains **616 measurements from five bearings at 35 Hz and
 
 Use a separate Python environment for this project. English notebooks are the primary implementation; keep the German and Chinese versions aligned when updating methods or results.
 
-1. Download the [prepared data ZIP](data/XJTU_SY_35Hz12kN_data_v1.zip) and extract `features.csv`, `folds.csv`, and `endpoints.csv` directly into `data/`. The extracted CSVs are ignored by Git. Raw vibration recordings are not included. To regenerate the files from the original dataset, run `python scripts/extract_features.py /path/to/35Hz12kN --out data` after installing the dependencies.
+1. Clone or update the repository. The [prepared data](docs/data-dictionary.md) is already in `data/`: [features.csv](data/features.csv), [folds.csv](data/folds.csv), and [endpoints.csv](data/endpoints.csv). The notebooks read these files directly. Raw vibration recordings are not included. To regenerate the files from the original dataset, run `python scripts/extract_features.py /path/to/35Hz12kN --out data` after installing the dependencies.
 2. From the repository root, run `python -m pip install -r requirements.txt`, then `jupyter lab`.
 3. Start with Notebook 01. Develop the anomaly detection and RUL experiments in separate branches. Include runnable code, key figures, and a short interpretation. Restart the kernel and run all cells before merging.
 

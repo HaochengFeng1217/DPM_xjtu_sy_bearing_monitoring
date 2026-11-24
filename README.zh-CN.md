@@ -36,7 +36,7 @@ HSBI · Diagnose und Predictive Maintenance · 课程项目
 
 建议为本项目使用独立的 Python 环境。英文 Notebook 作为主要实现；更新方法和结果时，同步维护德语和中文版本。
 
-1. 下载[正式数据 ZIP](data/XJTU_SY_35Hz12kN_data_v1.zip)，把 `features.csv`、`folds.csv` 和 `endpoints.csv` 直接解压到本地仓库的 `data/`。Git 会忽略解压后的 CSV；ZIP 不含原始振动记录。安装依赖后，也可从原始数据运行 `python scripts/extract_features.py /path/to/35Hz12kN --out data` 重新生成。
+1. 克隆或更新仓库。[预处理数据](data/README.md) 已放在 `data/`：[features.csv](data/features.csv)、[folds.csv](data/folds.csv) 和 [endpoints.csv](data/endpoints.csv)。Notebook 会直接读取。仓库不含原始振动记录；安装依赖后，也可从原始数据运行 `python scripts/extract_features.py /path/to/35Hz12kN --out data` 重新生成。
 2. 在仓库根目录运行 `python -m pip install -r requirements.txt`，然后运行 `jupyter lab`。
 3. 从 01 Notebook 开始。两位组员分别在各自分支完善 02 或 03，提交可运行代码、核心图表和简短解读。整合前从空白内核运行全部单元。
 
