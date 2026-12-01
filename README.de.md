@@ -4,7 +4,7 @@
 
 **Wann verändert sich die Schwingung anhaltend, was deutet auf eine mögliche Ursache hin und wie viel Zeit bleibt bis zur letzten Messung?** Dieses HSBI-Kursprojekt zur Diagnose und vorausschauenden Instandhaltung untersucht fünf XJTU-SY-Lager unter einer Betriebsbedingung (35 Hz, 12 kN).
 
-[Mit dem Daten-Notebook beginnen](notebooks/01_data_and_features.de.ipynb) · [Vier CSV-Tabellen ansehen](data/) · [Merkmale nachschlagen](docs/data-dictionary.de.md)
+[Mit Teil 01 beginnen](docs/01_data_and_features.de.md) · [Vier CSV-Tabellen ansehen](data/) · [Merkmale nachschlagen](docs/data-dictionary.de.md)
 
 ## Die Daten lesen
 
@@ -16,7 +16,7 @@ Es gibt **616 Aufnahmen** mit jeweils 1,28 Sekunden horizontaler und vertikaler 
 
 | Mitglied | Beitrag | Stand |
 |---|---|---|
-| Haocheng Feng | [01 · Daten und Merkmale](notebooks/01_data_and_features.de.ipynb): geprüfte Tabellen, Merkmalsdefinitionen, RMS-Verläufe und fünf Testaufteilungen nach Lager. Führt 02 und 03 nach Vorliegen der Ergebnisse im Abschluss-Notebook zusammen. | Daten bereit; Zusammenführung steht aus |
+| Haocheng Feng | [01 · Daten und Merkmale](docs/01_data_and_features.de.md): geprüfte Tabellen, Merkmalsdefinitionen, RMS-Verläufe und fünf Testaufteilungen nach Lager. Führt 02 und 03 nach Vorliegen der Ergebnisse im Abschluss-Notebook zusammen. | Daten bereit; Zusammenführung steht aus |
 | Sihan Liu | [02 · Anomalieerkennung und Diagnose](notebooks/02_anomaly_detection.de.ipynb): RMS-Schwelle und selbstorganisierende Karte (SOM) vergleichen, anhaltenden Alarm definieren und einen Fall anhand der Merkmalsänderungen und des späteren Schadensbefunds erklären. | Versuchsplan |
 | Zhenning Yu | [03 · Restnutzungsdauer (RUL)](notebooks/03_rul.de.ipynb): Median der Laufzeiten im Trainingssatz mit einem Abgleich von Zustandsverläufen vergleichen. Gleiche Vorhersagezeitpunkte verwenden und den MAE je Lager sowie den ungewichteten Mittelwert berichten. | Versuchsplan |
 

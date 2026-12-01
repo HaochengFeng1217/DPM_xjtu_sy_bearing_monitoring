@@ -14,4 +14,4 @@ Start with [features.csv](features.csv) and [folds.csv](folds.csv). They are the
 | [extract_features.py](../scripts/extract_features.py) | — | Recreates the four tables and the plot from the raw recordings |
 | [bearing_data.py](../scripts/bearing_data.py) | — | Loads and validates the prepared tables |
 
-From the repository root, run `python scripts/bearing_data.py` to check the four tables. See the [data dictionary](../docs/data-dictionary.md) to rebuild them from raw waveforms or [Notebook 01](../notebooks/01_data_and_features.ipynb) to inspect the trajectories.
+From the repository root, run `python scripts/bearing_data.py` to check the four tables. See the [data dictionary](../docs/data-dictionary.md) to rebuild them from raw waveforms or [Part 01: Data and features](../docs/01_data_and_features.md) to inspect the trajectories.

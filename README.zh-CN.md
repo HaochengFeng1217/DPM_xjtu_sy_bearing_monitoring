@@ -4,7 +4,7 @@
 
 **振动从何时起持续异常？哪些变化支持对故障原因的判断？只看当时已有的数据，距离最后一次测量还有多久？** 本 HSBI 诊断与预测性维护课程项目研究 XJTU-SY 数据集中同一工况（35 Hz、12 kN）的五只轴承。
 
-[从数据 Notebook 开始](notebooks/01_data_and_features.zh-CN.ipynb) · [查看四张 CSV 表](data/) · [查询特征定义](docs/data-dictionary.zh-CN.md)
+[查看第 01 部分](docs/01_data_and_features.zh-CN.md) · [查看四张 CSV 表](data/) · [查询特征定义](docs/data-dictionary.zh-CN.md)
 
 ## 先读懂这张图
 
@@ -16,7 +16,7 @@
 
 | 成员 | 交付内容 | 当前状态 |
 |---|---|---|
-| Haocheng Feng | [01 · 数据与特征](notebooks/01_data_and_features.zh-CN.ipynb)：四张核对过的表、特征定义、RMS 轨迹和五组按轴承划分的训练／测试集。收到 02、03 的结果后，整合最终 Notebook。 | 数据已就绪；最终整合待完成 |
+| Haocheng Feng | [01 · 数据与特征](docs/01_data_and_features.zh-CN.md)：四张核对过的表、特征定义、RMS 轨迹和五组按轴承划分的训练／测试集。收到 02、03 的结果后，整合最终 Notebook。 | 数据已就绪；最终整合待完成 |
 | Sihan Liu | [02 · 异常检测与诊断](notebooks/02_anomaly_detection.zh-CN.ipynb)：比较 RMS 阈值和自组织映射（SOM），定义持续报警；选一只测试轴承，用报警前后的特征变化和试验后损伤记录解释案例。 | 已有实验提纲 |
 | Zhenning Yu | [03 · 剩余寿命预测（RUL）](notebooks/03_rul.zh-CN.ipynb)：在同一组预测时点比较训练轴承寿命中位数基线与轨迹匹配，交付逐轴承 MAE 和五只轴承的等权平均。 | 已有实验提纲 |
 

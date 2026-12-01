@@ -4,7 +4,7 @@
 
 **When does vibration first show a sustained change, what suggests a possible cause, and how much time remains until the last recorded measurement?** This HSBI Diagnostics and Predictive Maintenance project studies five XJTU-SY bearings at one operating condition (35 Hz, 12 kN).
 
-[Start with the data notebook](notebooks/01_data_and_features.ipynb) · [Browse the four CSV tables](data/) · [Look up a feature](docs/data-dictionary.md)
+[Start with Part 01](docs/01_data_and_features.md) · [Browse the four CSV tables](data/) · [Look up a feature](docs/data-dictionary.md)
 
 ## Read the data
 
@@ -16,7 +16,7 @@ There are **616 recordings**, each with 1.28 seconds of horizontal and vertical 
 
 | Owner | Deliverable | Status |
 |---|---|---|
-| Haocheng Feng | [01 · Data and features](notebooks/01_data_and_features.ipynb): validated tables, feature definitions, RMS trajectories and five bearing-level splits. Integrate 02 and 03 into the final notebook once results are available. | Data ready; final integration pending |
+| Haocheng Feng | [01 · Data and features](docs/01_data_and_features.md): validated tables, feature definitions, RMS trajectories and five bearing-level splits. Integrate 02 and 03 into the final notebook once results are available. | Data ready; final integration pending |
 | Sihan Liu | [02 · Anomaly detection and diagnosis](notebooks/02_anomaly_detection.ipynb): compare an RMS threshold with a self-organizing map (SOM), define a sustained alarm and explain one held-out bearing using its feature changes and documented post-test damage. | Experiment outline |
 | Zhenning Yu | [03 · Remaining useful life (RUL)](notebooks/03_rul.ipynb): compare median training lifetime with trajectory matching at the same prediction times; report MAE per bearing and the equal-weight mean. | Experiment outline |
 
