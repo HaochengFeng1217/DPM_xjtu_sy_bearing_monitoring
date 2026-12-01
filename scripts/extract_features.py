@@ -3,24 +3,17 @@ import argparse
 import csv
 from pathlib import Path
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
+from matplotlib.figure import Figure
 import numpy as np
 
-CONDITION = "35Hz12kN"
-N = 32768
+if __package__:
+    from . import bearing_data as schema
+else:  # Invoked as python scripts/extract_features.py
+    import bearing_data as schema
+
+CATALOG, CONDITION, N = schema.CATALOG, schema.CONDITION, schema.N
 FS_HZ = 25600
-INTERVAL_MIN = 1
 BAND_HZ = (1000, 5000)
-COUNTS = (123, 161, 158, 122, 52)
-FAULTS = ("outer race", "outer race", "outer race", "cage", "inner race; outer race")
-CATALOG = {f"Bearing1_{i}": (n, fault) for i, (n, fault) in enumerate(zip(COUNTS, FAULTS), 1)}
-COLUMNS = (
-    "bearing_id", "condition", "measurement_idx", "rms_horizontal", "rms_vertical",
-    "elapsed_minutes", "kurtosis_horizontal", "kurtosis_vertical",
-    "bandpower_1_5khz_horizontal", "bandpower_1_5khz_vertical",
-)
 
 
 def read_snapshot(path):
@@ -68,8 +61,8 @@ def build(condition_dir):
                 raise ValueError(f"{p}: {exc}") from exc
             if not all(np.isfinite(v).all() for v in (rms, kurtosis, power)):
                 raise ValueError(f"{p}: nonfinite feature")
-            rows.append((bid, CONDITION, j, *rms, j * INTERVAL_MIN, *kurtosis, *power))
-        metadata.append((bid, CONDITION, n, n - 1, (n - 1) * INTERVAL_MIN, fault))
+            rows.append((bid, CONDITION, j, *rms, j * schema.INTERVAL_MIN, *kurtosis, *power))
+        metadata.append((bid, CONDITION, n, n - 1, (n - 1) * schema.INTERVAL_MIN, fault))
         quality.append((bid, n, len(actual), n, n * N))
     folds = [
         (f"fold_{i}", CONDITION, bid, "test" if bid == heldout else "train")
@@ -85,40 +78,49 @@ def write_table(path, columns, rows):
         writer.writerows(rows)
 
 
-def plot_rms(rows, output):
-    fig, axes = plt.subplots(2, 1, figsize=(10, 6.2), sharex=True, layout="constrained")
-    for axis, idx, label in zip(axes, (3, 4), ("Horizontal", "Vertical")):
-        for bid in CATALOG:
-            series = [(row[5], row[idx]) for row in rows if row[0] == bid]
-            xx, yy = zip(*series)
-            line, = axis.plot(xx, yy, linewidth=1.5, label=bid)
-            axis.scatter(xx[-1], yy[-1], color=line.get_color(), s=14, zorder=3)
-        axis.set_ylabel(f"{label} RMS\n(raw signal units)")
-        axis.set_ylim(bottom=0)
-        axis.grid(alpha=.25)
-    axes[0].legend(loc="upper left", ncols=3, frameon=False)
+def rms_figure(rows):
+    """Plot chronological, typed rows from features.csv or the extractor."""
+    fig = Figure(figsize=(9.4, 6.0), layout="constrained")
+    axes = fig.subplots(2, 1, sharex=True, sharey=True)
+    colors = ("#0072b2", "#d55e00", "#009e73", "#825297", "#775500")
+    for axis, direction in zip(axes, ("horizontal", "vertical")):
+        for bid, color in zip(CATALOG, colors):
+            series = [r for r in rows if r["bearing_id"] == bid]
+            xx = [r["elapsed_minutes"] for r in series]
+            yy = [r[f"rms_{direction}"] for r in series]
+            axis.plot(xx, yy, color=color, linewidth=1.45, label=bid)
+            axis.scatter(xx[-1], yy[-1], color=color, s=23, zorder=3)
+        axis.set_ylabel(f"{direction.title()} RMS\n(raw signal units)")
+        axis.grid(axis="y", alpha=.22)
+        axis.spines[["top", "right"]].set_visible(False)
+    # Set the common range only after both channels have been drawn.
+    peak = max(max(r["rms_horizontal"], r["rms_vertical"]) for r in rows)
+    axes[0].set_ylim(0, 1.08 * peak if peak else 1)
+    axes[0].legend(loc="upper left", ncols=3, frameon=False, fontsize=9)
     axes[1].set_xlabel("Minutes since first measurement")
-    fig.suptitle("XJTU-SY | 35 Hz / 12 kN | Five bearings", fontweight="bold")
-    fig.savefig(output, dpi=160)
-    plt.close(fig)
+    fig.suptitle("Vibration over each bearing’s test run  |  35 Hz · 12 kN", fontweight="bold")
+    return fig
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("condition_dir", type=Path)
     p.add_argument("--out", type=Path, default=Path("data"))
+    p.add_argument("--figure", type=Path, default=None,
+                   help="PNG path (default: figures/ for repository data, otherwise alongside the tables)")
     args = p.parse_args()
     rows, meta, quality, folds = build(args.condition_dir)
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
-    write_table(out / "features.csv", COLUMNS, rows)
-    write_table(out / "endpoints.csv", ("bearing_id", "condition", "n_measurements", "end_idx",
-                                        "end_elapsed_minutes", "reported_fault_element"), meta)
-    write_table(out / "folds.csv", ("fold_id", "condition", "bearing_id", "role"), folds)
-    write_table(out / "data_quality.csv", ("bearing_id", "expected_csv", "observed_csv",
-                                           "validated_csv", "validated_sample_pairs"), quality)
-    plot_rms(rows, out / "rms_all_bearings.png")
-    print(f"Wrote {len(rows)} measurements, {len(meta)} endpoints and {len(CATALOG)} folds")
+    write_table(out / "features.csv", schema.COLUMNS, rows)
+    write_table(out / "endpoints.csv", schema.END_COLUMNS, meta)
+    write_table(out / "folds.csv", schema.FOLD_COLUMNS, folds)
+    write_table(out / "data_quality.csv", schema.QUALITY_COLUMNS, quality)
+    figure_dir = schema.ROOT / "figures" if out.resolve() == schema.ROOT / "data" else out
+    figure = args.figure if args.figure is not None else figure_dir / "rms_all_bearings.png"
+    figure.parent.mkdir(parents=True, exist_ok=True)
+    rms_figure([dict(zip(schema.COLUMNS, row)) for row in rows]).savefig(figure, dpi=160)
+    print(f"Wrote {len(rows)} measurements to {out} and the RMS figure to {figure}")
 
 
 if __name__ == "__main__":

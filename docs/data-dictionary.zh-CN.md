@@ -1,19 +1,20 @@
 # XJTU-SY · 正式数据交接（35 Hz / 12 kN）
 
-[English](data-dictionary.md) · [Deutsch](data-dictionary.de.md) · **中文**
+[English](data-dictionary.md) · [Deutsch](data-dictionary.de.md) · [项目首页](../README.zh-CN.md) · **中文**
 
-本版覆盖该工况的全部 5 只轴承，供异常检测（B）和剩余寿命（C）共用。三轴承版仅用于联调。
+两项实验共用该工况的全部 5 只轴承，使用同一组特征和按轴承划分的训练、测试集。
 
 ## 文件
 
 | 文件 | 用途 |
 |---|---|
-| features.csv | 616 行，每行是一只轴承的一次振动测量。保留与样例相同的前五列。 |
-| folds.csv | 长表，每行一个折中的一个轴承，`role` 为 `train` 或 `test`。共 5 折，每折 4 只训练、1 只测试。 |
-| endpoints.csv | 每只轴承的测量次数、最后一条记录索引、相对第一条记录的终点分钟数、作者报告的损伤部位。仅供标签、评分及案例解释。 |
-| data_quality.csv | 按轴承记录预期、实际和通过检查的源文件数量。 |
-| rms_all_bearings.png | 水平和垂直 RMS 的全程对比；圆点是各试验最后一条记录，不是报警时刻。 |
-| extract_features.py | 从原始 CSV 复现所有表和图。 |
+| [features.csv](../data/features.csv) | 616 行，每行是一只轴承的一次振动测量。包含标识、时间和六个振动特征。 |
+| [folds.csv](../data/folds.csv) | 长表，每行一个折中的一个轴承，`role` 为 `train` 或 `test`。共 5 折，每折 4 只训练、1 只测试。 |
+| [endpoints.csv](../data/endpoints.csv) | 每只轴承的测量次数、最后一条记录索引、相对第一条记录的终点分钟数、作者报告的损伤部位。仅供标签、评分及案例解释。 |
+| [data_quality.csv](../data/data_quality.csv) | 按轴承记录预期、实际和通过检查的源文件数量。 |
+| [rms_all_bearings.png](../figures/rms_all_bearings.png) | 水平和垂直 RMS 的全程对比；圆点是各试验最后一条记录，不是报警时刻。 |
+| [extract_features.py](../scripts/extract_features.py) | 从原始 CSV 复现所有表和图。 |
+| [bearing_data.py](../scripts/bearing_data.py) | 读取并检查四张预处理数据表。 |
 
 ## 特征和时间
 
@@ -33,7 +34,7 @@ C 在预测时点仅用该测试轴承截至当时的窗口。预测完成后再
 安装 numpy 和 matplotlib。下例的输入是解压后的工况目录，其下应包含 Bearing1_1 至 Bearing1_5：
 
 ```bash
-python extract_features.py /path/to/XJTU-SY_Bearing_Datasets/35Hz12kN --out output
+python scripts/extract_features.py /path/to/35Hz12kN --out data --figure figures/rms_all_bearings.png
 ```
 
 数据与参数：[作者说明及试验表](https://biaowang.tech/xjtu-sy-bearing-datasets/)，原始 ZIP 从 [Hugging Face 镜像](https://huggingface.co/datasets/DavidNguyen/XJTU-SY_Bearing_Datasets/blob/main/XJTU-SY_Bearing_Datasets.zip)按需提取。文献：B. Wang 等，IEEE Transactions on Reliability 69(1), 401–412 (2020)，[DOI 10.1109/TR.2018.2882682](https://doi.org/10.1109/TR.2018.2882682)。

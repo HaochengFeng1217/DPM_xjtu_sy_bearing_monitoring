@@ -1,0 +1,6 @@
+bearing_id,expected_csv,observed_csv,validated_csv,validated_sample_pairs
+Bearing1_1,123,123,123,4030464
+Bearing1_2,161,161,161,5275648
+Bearing1_3,158,158,158,5177344
+Bearing1_4,122,122,122,3997696
+Bearing1_5,52,52,52,1703936
