@@ -1,0 +1,6 @@
+bearing_id,n_predictions,mae_baseline_min,mae_matching_min
+Bearing1_1,119,17,19.94117647
+Bearing1_2,157,33.65605096,54.24840764
+Bearing1_3,154,31.29220779,11.73701299
+Bearing1_4,118,18.5,62.11864407
+Bearing1_5,48,88.5,16.58333333

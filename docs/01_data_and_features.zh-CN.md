@@ -1,5 +1,7 @@
 # 01 · 数据与特征
 
+**负责人：** Haocheng Feng · **项目成员：** Haocheng Feng、Sihan Liu、Zhenning Yu
+
 [English](01_data_and_features.md) · [Deutsch](01_data_and_features.de.md) · **中文**
 
 [打开可运行的 Notebook](../notebooks/01_data_and_features.zh-CN.ipynb) · [预处理 CSV 文件](../data/README.md) · [项目首页](../README.zh-CN.md)
@@ -39,7 +41,7 @@
 
 两个子图使用同一纵轴刻度。`Bearing1_2` 最后一条记录的垂直 RMS 为 **11.60**，水平 RMS 为 **6.96**（原信号单位）。`Bearing1_5` 到**第 51 分钟**就结束，而 `Bearing1_2` 到**第 160 分钟**才结束。圆点只标记末次观测；不能据此判断首次报警或损伤起点。
 
-[接下来：异常检测与诊断](../notebooks/02_anomaly_detection.zh-CN.ipynb) · [接下来：RUL 评估](../notebooks/03_rul.zh-CN.ipynb) · [特征定义与原始数据复现](data-dictionary.zh-CN.md)
+[接下来：异常检测与诊断](../notebooks/02_anomaly_detection.de.ipynb) · [接下来：RUL 评估](../notebooks/03_rul.de.ipynb) · [特征定义与原始数据复现](data-dictionary.zh-CN.md)
 
 <details>
 <summary>Python 源码</summary>

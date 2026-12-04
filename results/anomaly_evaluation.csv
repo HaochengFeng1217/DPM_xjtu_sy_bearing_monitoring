@@ -1,0 +1,16 @@
+fold_id,bearing_id,method,end_min,first_anomaly_min,alarm_min,lead_time_min,anomaly_count,anomaly_ratio_pct,early_anomaly_ratio_pct
+fold_1,Bearing1_1,RMS,122,78,80,42,45,36.58536585,0
+fold_1,Bearing1_1,SOM,122,0,2,120,123,100,100
+fold_1,Bearing1_1,SOM kalibriert,122,9,15,107,110,89.43089431,10
+fold_2,Bearing1_2,RMS,160,38,40,120,123,76.39751553,0
+fold_2,Bearing1_2,SOM,160,0,2,158,161,100,100
+fold_2,Bearing1_2,SOM kalibriert,160,0,12,148,151,93.78881988,40
+fold_3,Bearing1_3,RMS,157,94,96,61,64,40.50632911,0
+fold_3,Bearing1_3,SOM,157,0,2,155,158,100,100
+fold_3,Bearing1_3,SOM kalibriert,157,9,42,115,95,60.12658228,10
+fold_4,Bearing1_4,RMS,121,121,,,1,0.8196721311,0
+fold_4,Bearing1_4,SOM,121,0,2,119,122,100,100
+fold_4,Bearing1_4,SOM kalibriert,121,121,,,1,0.8196721311,0
+fold_5,Bearing1_5,RMS,51,0,2,49,52,100,100
+fold_5,Bearing1_5,SOM,51,0,2,49,52,100,100
+fold_5,Bearing1_5,SOM kalibriert,51,0,2,49,52,100,100

@@ -1,5 +1,7 @@
 # 01 · Data and features
 
+**Contributor:** Haocheng Feng · **Team:** Haocheng Feng, Sihan Liu, Zhenning Yu
+
 **English** · [Deutsch](01_data_and_features.de.md) · [中文](01_data_and_features.zh-CN.md)
 
 [Open the runnable notebook](../notebooks/01_data_and_features.ipynb) · [Prepared CSV files](../data/README.md) · [Project home](../README.md)
@@ -39,7 +41,7 @@ For `Bearing1_1` at minute 0, compare the six values below. RMS measures overall
 
 Both panels use the same scale. For `Bearing1_2`, the last vertical RMS is **11.60** and the horizontal RMS is **6.96** (raw signal units). `Bearing1_5` ends at **minute 51**, while `Bearing1_2` runs to **minute 160**. A dot marks the last observation; it gives neither the first alarm nor the time damage began.
 
-[Next: anomaly detection and diagnosis](../notebooks/02_anomaly_detection.ipynb) · [Next: RUL evaluation](../notebooks/03_rul.ipynb) · [Feature definitions and raw-data recipe](data-dictionary.md)
+[Next: anomaly detection and diagnosis](../notebooks/02_anomaly_detection.de.ipynb) · [Next: RUL evaluation](../notebooks/03_rul.de.ipynb) · [Feature definitions and raw-data recipe](data-dictionary.md)
 
 <details>
 <summary>Python source</summary>

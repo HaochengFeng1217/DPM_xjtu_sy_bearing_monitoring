@@ -1,5 +1,7 @@
 # 01 · Daten und Merkmale
 
+**Beitrag:** Haocheng Feng · **Projektteam:** Haocheng Feng, Sihan Liu, Zhenning Yu
+
 [English](01_data_and_features.md) · **Deutsch** · [中文](01_data_and_features.zh-CN.md)
 
 [Ausführbares Notebook öffnen](../notebooks/01_data_and_features.de.ipynb) · [Aufbereitete CSV-Dateien](../data/README.md) · [Projektstartseite](../README.de.md)

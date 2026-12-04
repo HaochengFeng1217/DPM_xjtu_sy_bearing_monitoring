@@ -1,3 +1,7 @@
-numpy>=1.26,<3
-matplotlib>=3.8,<4
+# Tested on Linux/Python 3.12 and previous Mac/Python 3.13 versions.
+numpy==2.3.5
+pandas==2.2.3
+matplotlib==3.10.8
+scikit-learn==1.8.0
+minisom==2.3.5
 jupyterlab>=4,<5

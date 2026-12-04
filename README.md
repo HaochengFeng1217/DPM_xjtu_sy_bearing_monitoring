@@ -2,44 +2,62 @@
 
 [![English](figures/languages/en-active.svg)](README.md) [![Deutsch](figures/languages/de.svg)](README.de.md) [![中文](figures/languages/zh.svg)](README.zh-CN.md)
 
-**When does vibration first show a sustained change, what suggests a possible cause, and how much time remains until the last recorded measurement?** This HSBI Diagnostics and Predictive Maintenance project studies five XJTU-SY bearings at one operating condition (35 Hz, 12 kN).
+HSBI · Diagnostics and Predictive Maintenance · Winter semester 2026/27
 
-[Start with Part 01](docs/01_data_and_features.md) · [Browse the four CSV tables](data/) · [Look up a feature](docs/data-dictionary.md)
+**When does vibration become anomalous, what may explain the damage, and how much time remains?** This project compares interpretable monitoring and prognosis methods on five real bearing runs at 35 Hz / 12 kN.
 
-## Read the data
+## Final deliverables
 
-There are **616 recordings**, each with 1.28 seconds of horizontal and vertical vibration. The recordings start one minute apart. Each channel contributes RMS, Pearson kurtosis and 1–5 kHz band power. The two panels below use the same scale. A dot is the last observation of a bearing; it does not mark a detected fault.
+| Document | Purpose |
+| --- | --- |
+| [DPM_Final.ipynb](notebooks/DPM_Final.ipynb) | German, executable final notebook with CRISP-DM, all three experiments, integrated case, and verified embedded CSVs |
+| [Final report](docs/final-report.md) · [Deutsch](docs/final-report.de.md) · [中文](docs/final-report.zh-CN.md) | Browser-readable results and discussion |
+| [15-minute presentation (German)](docs/presentation.de.md) | Presentation sequence, speakers, figures, and likely questions |
+| [Result files](results/README.md) | Seven reproduced CSV tables and six figures |
 
-![Horizontal and vertical RMS for all five bearing runs; dots mark the final observations](figures/rms_all_bearings.png)
+## Main findings
 
-## Who delivers what?
+| Measure | Result |
+| --- | --- |
+| Data | 616 recordings, six features, five bearings; leave-one-bearing-out |
+| Early observations flagged | RMS 20%, original SOM 100%, calibrated SOM 32% |
+| RUL mean absolute error | Median baseline **37.79 min**; trajectory matching **32.93 min** |
+| Integrated example | Bearing1_2: calibrated SOM at minute 12, RMS at minute 40, last observation at 160 |
 
-| Owner | Deliverable | Status |
-|---|---|---|
-| Haocheng Feng | [01 · Data and features](docs/01_data_and_features.md): validated tables, feature definitions, RMS trajectories and five bearing-level splits. Integrate 02 and 03 into the final notebook once results are available. | Data ready; final integration pending |
-| Sihan Liu | [02 · Anomaly detection and diagnosis](notebooks/02_anomaly_detection.ipynb): compare an RMS threshold with a self-organizing map (SOM), define a sustained alarm and explain one held-out bearing using its feature changes and documented post-test damage. | Experiment outline |
-| Zhenning Yu | [03 · Remaining useful life (RUL)](notebooks/03_rul.ipynb): compare median training lifetime with trajectory matching at the same prediction times; report MAE per bearing and the equal-weight mean. | Experiment outline |
+![Monitoring and early anomalies](figures/final/anomaly_overview.png)
 
-For the final presentation, follow one held-out bearing through the team's outputs: **when was an alarm confirmed, how much time did each method predict at that point, and what evidence supports the diagnosis?** If no alarm is confirmed, say so. Separate retrospective evidence from information available at prediction time.
+![RUL error comparison](figures/final/rul_mae.png)
 
-## Run locally
+Trajectory matching improves equally weighted overall MAE by 12.9%, but only two of five bearings improve. The calibrated SOM is an exploratory variant; early flags are not confirmed false alarms because time-resolved health labels are unavailable.
 
-From the cloned repository, in a Python environment of your choice:
+## Team contributions
+
+| Member | Completed original work |
+| --- | --- |
+| Haocheng Feng | [01 · Data and features](docs/01_data_and_features.md) · [Notebook](notebooks/01_data_and_features.ipynb) — preparation, validation, and final integration |
+| Sihan Liu | [02 · Anomaly detection and diagnosis](notebooks/02_anomaly_detection.de.ipynb) — RMS, SOM, calibration, diagnosis |
+| Zhenning Yu | [03 · RUL](notebooks/03_rul.de.ipynb) — median baseline, trajectory matching, MAE |
+
+All three experimental contributions are included in the final report. The completed 02 and 03 originals are in German; results are available in all three report languages.
+
+## Reproduce
+
+From the repository root, use a separate Python environment (Python 3.12 recommended):
 
 ```bash
 python -m pip install -r requirements.txt
 python scripts/bearing_data.py
-python -m jupyter lab notebooks/01_data_and_features.ipynb
+python -m scripts.project_report
+python -m unittest discover -s tests
+python -m jupyter lab notebooks/DPM_Final.ipynb
 ```
 
-The audit runs with Python alone. It checks measurement keys, the minute axis, finite feature values, fold membership, endpoint labels and the recorded source counts. The notebooks use the prepared tables directly; no raw-data download is needed. To regenerate them, follow the [raw-data instructions](docs/data-dictionary.md). To run the numerical and data-integrity tests: `python -m unittest discover -s tests`.
+The final notebook can also run independently outside the repository using its verified embedded copies of the four prepared CSVs. No raw-data archive is required for these experiments. [Prepared tables](data/README.md) · [Data dictionary and extraction](docs/data-dictionary.md) · [Source](scripts/project_models.py).
 
 ## Evaluation rules
 
-- **Split by bearing.** For each fold, train on four complete bearings and test on the fifth. Fit scaling, thresholds and model settings on training data only. At prediction time, use only the held-out bearing’s observations available so far.
-- **Keep the endpoint out of the inputs.** The RUL target in minutes is `end_elapsed_minutes - elapsed_minutes`. Thus 123 recordings end at minute 122; the last record has target zero. Use the test endpoint only for scoring.
-- **Separate observation from diagnosis.** Post-test damage describes which part was damaged; it does not label the onset minute. Results from this single condition do not establish performance under other speeds or loads.
+- Each fold trains on four whole bearings and tests on one. Models and scaling use training data only. Each RUL prediction uses only observations available by that time.
+- The last recording defines the retrospective endpoint; test endpoints are never used as predictor inputs.
+- Damage labels are post-test observations, not verified fault-onset times. Five bearings at one condition do not establish transfer to other operating conditions.
 
-Develop models in the English notebooks, keep translations aligned, and rerun all cells before merging.
-
-Dataset: [authors’ documentation and test table](https://biaowang.tech/xjtu-sy-bearing-datasets/) · [Wang et al., IEEE Transactions on Reliability](https://doi.org/10.1109/TR.2018.2882682).
+Sources: [XJTU-SY dataset](https://biaowang.tech/xjtu-sy-bearing-datasets/) · [Wang et al. (2020), IEEE Transactions on Reliability](https://doi.org/10.1109/TR.2018.2882682).

@@ -2,44 +2,60 @@
 
 [![English](figures/languages/en.svg)](README.md) [![Deutsch](figures/languages/de-active.svg)](README.de.md) [![中文](figures/languages/zh.svg)](README.zh-CN.md)
 
-**Wann verändert sich die Schwingung anhaltend, was deutet auf eine mögliche Ursache hin und wie viel Zeit bleibt bis zur letzten Messung?** Dieses HSBI-Kursprojekt zur Diagnose und vorausschauenden Instandhaltung untersucht fünf XJTU-SY-Lager unter einer Betriebsbedingung (35 Hz, 12 kN).
+HSBI · Diagnose und Predictive Maintenance · WS 2026/27
 
-[Mit Teil 01 beginnen](docs/01_data_and_features.de.md) · [Vier CSV-Tabellen ansehen](data/) · [Merkmale nachschlagen](docs/data-dictionary.de.md)
+**Wann tritt eine anhaltende Auffälligkeit auf, welche Befunde deuten auf einen Schaden hin, und wie viel Zeit bleibt?** Wir vergleichen Methoden anhand von fünf realen Lagerversuchen bei 35 Hz / 12 kN.
 
-## Die Daten lesen
+## Abschluss
 
-Es gibt **616 Aufnahmen** mit jeweils 1,28 Sekunden horizontaler und vertikaler Schwingung. Jede Minute beginnt eine neue Aufnahme. Pro Richtung berechnen wir den Effektivwert (RMS), die Pearson-Kurtosis und die Leistung im Frequenzband von 1 bis 5 kHz. Beide Diagramme haben dieselbe Skala. Ein Punkt markiert die letzte Messung eines Lagers, keinen erkannten Schaden.
+| Dokument | Inhalt |
+| --- | --- |
+| [DPM_Final.ipynb](notebooks/DPM_Final.ipynb) | Ausführbares deutsches Abschluss-Notebook mit CRISP-DM, allen Experimenten, Fallstudie und eingebetteten Daten |
+| [Abschlussbericht](docs/final-report.de.md) · [English](docs/final-report.md) · [中文](docs/final-report.zh-CN.md) | Lesefassung mit Ergebnissen und Diskussion |
+| [15-Minuten-Präsentation](docs/presentation.de.md) | Ablauf, Redeanteile, Grafiken und mögliche Rückfragen |
+| [Ergebnisdateien](results/README.md) | Sieben reproduzierte CSV-Tabellen und sechs Grafiken |
 
-![Horizontale und vertikale RMS-Verläufe der fünf Lager mit Markierungen an den letzten Messpunkten](figures/rms_all_bearings.png)
+## Zentrale Ergebnisse
 
-## Wer liefert welchen Beitrag?
+| Kennzahl | Ergebnis |
+| --- | --- |
+| Daten | 616 Aufnahmen, sechs Merkmale, fünf Lager; Leave-One-Bearing-Out |
+| Auffällige Anfangsmessungen | RMS 20 %, SOM 100 %, kalibrierte SOM 32 % |
+| Gesamt-MAE der RUL | Median-Baseline **37,79 min**; Verlaufsabgleich **32,93 min** |
+| Fallstudie | Bearing1_2: kalibrierte SOM in Minute 12, RMS in Minute 40, letzte Messung in Minute 160 |
 
-| Mitglied | Beitrag | Stand |
-|---|---|---|
-| Haocheng Feng | [01 · Daten und Merkmale](docs/01_data_and_features.de.md): geprüfte Tabellen, Merkmalsdefinitionen, RMS-Verläufe und fünf Testaufteilungen nach Lager. Führt 02 und 03 nach Vorliegen der Ergebnisse im Abschluss-Notebook zusammen. | Daten bereit; Zusammenführung steht aus |
-| Sihan Liu | [02 · Anomalieerkennung und Diagnose](notebooks/02_anomaly_detection.de.ipynb): RMS-Schwelle und selbstorganisierende Karte (SOM) vergleichen, anhaltenden Alarm definieren und einen Fall anhand der Merkmalsänderungen und des späteren Schadensbefunds erklären. | Versuchsplan |
-| Zhenning Yu | [03 · Restnutzungsdauer (RUL)](notebooks/03_rul.de.ipynb): Median der Laufzeiten im Trainingssatz mit einem Abgleich von Zustandsverläufen vergleichen. Gleiche Vorhersagezeitpunkte verwenden und den MAE je Lager sowie den ungewichteten Mittelwert berichten. | Versuchsplan |
+![Alarmvergleich](figures/final/anomaly_overview.png)
 
-Für die Präsentation begleiten wir ein Testlager durch alle drei Teile: **Wann wurde ein Alarm bestätigt, welche Restzeit sagten beide Verfahren zu diesem Zeitpunkt voraus und welche Befunde stützen die Diagnose?** Bleibt der Alarm aus, halten wir das fest. Wir trennen nachträgliche Befunde von den Informationen, die zum Vorhersagezeitpunkt verfügbar waren.
+![RUL-Fehlervergleich](figures/final/rul_mae.png)
+
+Der gleichgewichtete Gesamt-MAE sinkt um 12,9 %, der Verlaufsabgleich verbessert jedoch nur zwei von fünf Lagern. Die SOM-Kalibrierung ist explorativ; anfängliche Auffälligkeiten sind ohne zeitpunktbezogene Gesundheitslabels keine gemessene Fehlalarmrate.
+
+## Team
+
+| Mitglied | Abgeschlossener Beitrag |
+| --- | --- |
+| Haocheng Feng | [01 · Daten und Merkmale](docs/01_data_and_features.de.md) · [Notebook](notebooks/01_data_and_features.de.ipynb) – Vorbereitung, Prüfung, Integration |
+| Sihan Liu | [02 · Anomalieerkennung und Diagnose](notebooks/02_anomaly_detection.de.ipynb) – RMS, SOM, Kalibrierung und Diagnose |
+| Zhenning Yu | [03 · Restnutzungsdauer (RUL)](notebooks/03_rul.de.ipynb) – Median-Baseline, Verlaufsabgleich, MAE |
 
 ## Lokal ausführen
 
-Im geklonten Repository mit einer eigenen Python-Umgebung:
+Python 3.12 in einer eigenen Umgebung empfohlen. Im Repository-Verzeichnis:
 
 ```bash
 python -m pip install -r requirements.txt
 python scripts/bearing_data.py
-python -m jupyter lab notebooks/01_data_and_features.de.ipynb
+python -m scripts.project_report
+python -m unittest discover -s tests
+python -m jupyter lab notebooks/DPM_Final.ipynb
 ```
 
-Die Tabellenprüfung benötigt nur Python. Sie prüft Messschlüssel, Zeitachse, endliche Merkmalswerte, Testaufteilungen, Versuchsenden, Schadensangaben und die dokumentierten Quelldateizahlen. Die Notebooks lesen die mitgelieferten Tabellen; die Rohdaten sind dafür nicht nötig. Die [Anleitung zur Neuberechnung](docs/data-dictionary.de.md) beschreibt die Verarbeitung der Rohdaten. Numerische Tests und Datenprüfungen starten mit `python -m unittest discover -s tests`.
+Das Abschluss-Notebook funktioniert auch allein mit der überprüften eingebetteten CSV-Kopie. Die Rohdaten sind für die Experimente nicht nötig. [Aufbereitete Daten](data/README.md) · [Merkmalsdefinitionen und Rohdaten](docs/data-dictionary.de.md) · [Quellcode](scripts/project_models.py).
 
 ## Auswertung
 
-- **Nach Lager aufteilen.** In jedem Durchlauf dienen vier vollständige Lager zum Training und das fünfte zum Test. Skalierung, Schwellenwerte und Modellparameter ausschließlich anhand der Trainingslager festlegen. Für eine Vorhersage nur bis dahin verfügbare Messungen des Testlagers verwenden.
-- **Versuchsende von den Eingaben trennen.** Zielwert in Minuten: `end_elapsed_minutes - elapsed_minutes`. Bei 123 Aufnahmen liegt die letzte bei Minute 122; ihre Restzeit ist null. Das Ende des Testversuchs erst bei der Bewertung verwenden.
-- **Beobachtung und Diagnose unterscheiden.** Der Befund nach dem Versuch nennt beschädigte Bauteile, aber keinen Schadensbeginn. Eine einzige Betriebsbedingung erlaubt keine Aussage über andere Drehzahlen oder Lasten.
+- Vier vollständige Lager zum Training, eines zum Test je Fold. Anpassung nur anhand der Trainingslager; RUL nur mit bis dahin verfügbaren Beobachtungen.
+- Die letzte Messung definiert den retrospektiven Endpunkt. Das Testende wird nicht als Vorhersageeingabe verwendet.
+- Der Schadensbefund nach Versuchsende ist kein Nachweis des genauen Schadensbeginns. Ergebnisse gelten für den untersuchten Lastfall.
 
-Modelle im englischen Notebook entwickeln, die Übersetzungen nachführen und vor dem Zusammenführen alle Zellen erneut ausführen.
-
-Datensatz: [Dokumentation und Versuchstabelle der Autoren](https://biaowang.tech/xjtu-sy-bearing-datasets/) · [Wang et al., IEEE Transactions on Reliability](https://doi.org/10.1109/TR.2018.2882682).
+Quellen: [XJTU-SY-Datensatz](https://biaowang.tech/xjtu-sy-bearing-datasets/) · [Wang et al. (2020)](https://doi.org/10.1109/TR.2018.2882682).

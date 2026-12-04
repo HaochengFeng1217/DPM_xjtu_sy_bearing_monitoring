@@ -1,0 +1,4 @@
+event,elapsed_minutes,rul_true,rul_baseline,rul_matching
+SOM kalibriert Alarm,12,148,109.5,65.5
+RMS Alarm,40,120,81.5,45
+Versuchsende,160,0,0,0
