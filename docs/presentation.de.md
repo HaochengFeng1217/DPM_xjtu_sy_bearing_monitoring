@@ -1,17 +1,21 @@
-# DPM – Ergebnispräsentation (15 Minuten)
+# DPM – Ergebnispräsentation (15–20 Minuten)
 
 **Projektteam:** Haocheng Feng · Sihan Liu · Zhenning Yu
 
-[Abschlussbericht](final-report.de.md) · [Notebook](../notebooks/DPM_Final.ipynb)
+[**Finale Präsentation herunterladen (PPTX, 20 Folien)**](../presentation/DPM_XJTU_SY_Presentation.pptx) · [Abschlussbericht](final-report.de.md) · [Notebook](../notebooks/DPM_Final.ipynb)
 
-| Zeit | Person | Schwerpunkt |
+Die Folien sind auf Deutsch; die Sprechernotizen enthalten deutsche Texte und chinesische Lesehilfen. Die folgende Übersicht verweist auf die zugehörigen Ergebnisse.
+
+| Folien | Person | Schwerpunkt |
 | --- | --- | --- |
-| 0–3 min | Haocheng Feng | Ziel, CRISP-DM, Daten |
-| 3–8 min | Sihan Liu | RMS, SOM, Kalibrierung, Diagnose |
-| 8–12 min | Zhenning Yu | RUL-Modelle und MAE |
-| 12–15 min | Haocheng Feng | Integrierter Fall, Fazit |
+| 1–5 | Haocheng Feng | Ziel, CRISP-DM, Herkunft und Auswahl der Daten, Merkmale |
+| 6–11 | Sihan Liu | RMS, SOM, Kalibrierung, Alarmvergleich, Diagnose, Fazit |
+| 12–17 | Zhenning Yu | RUL-Modelle, Evaluation, Alarmzeitpunkte, Einzel- und Gesamt-MAE, Verläufe |
+| 18–20 | Haocheng Feng | Integrierter Fall, Fazit, Dank und Fragen |
 
-## 1 · Ziel und CRISP-DM (1 min · Haocheng)
+Richtwert: insgesamt ca. 19 Minuten; die genaue Verteilung kann bei der Präsentation variieren.
+
+## 1 · Ziel und CRISP-DM (Folien 1–2 · Haocheng)
 
 **Wann wird ein Lager auffällig, was könnte die Ursache sein, wie viel Zeit bleibt?**
 
@@ -27,7 +31,7 @@ flowchart TD
 
 Wir verwenden CRISP-DM und iterieren, nachdem die erste SOM zu empfindlich reagiert hat.
 
-## 2 · Datensatz und Merkmale (2 min · Haocheng)
+## 2 · Datensatz und Merkmale (Folien 3–5 · Haocheng)
 
 **5 Lager · 616 Messungen · 35 Hz / 12 kN · 6 Merkmale**
 
@@ -37,7 +41,7 @@ Pro Minute 1,28 Sekunden Schwingung in zwei Kanälen (25,6 kHz). RMS, Pearson-Ku
 
 *Übergang:* Wie erkennen wir eine anhaltende Auffälligkeit auf diesen Merkmalen?
 
-## 3 · Anomalie-Erkennung (3 min · Sihan)
+## 3 · Anomalie-Erkennung (Folien 6–9 · Sihan)
 
 RMS: Mittelwert + 3 Standardabweichungen. SOM: sechs standardisierte Merkmale, 5×5 Neuronen, QE-Schwelle am 95. Perzentil. Einheitlich drei aufeinanderfolgende Überschreitungen.
 
@@ -45,7 +49,7 @@ RMS: Mittelwert + 3 Standardabweichungen. SOM: sechs standardisierte Merkmale, 5
 
 Ursprüngliche SOM: 100 % anfängliche Auffälligkeit; separate Kalibrierung: 32 %; RMS: 20 %. Kalibrierung ist explorativ. Bearing1_4 ohne bestätigten RMS-/kalibrierten SOM-Alarm, Bearing1_5 sofort auffällig. Ohne zeitbezogene Labels keine echte Fehlalarmrate.
 
-## 4 · Diagnose (2 min · Sihan)
+## 4 · Diagnose (Folien 10–11 · Sihan)
 
 **Bearing1_2:** kalibrierte SOM Minute 12, RMS Minute 40.
 
@@ -55,19 +59,24 @@ Vertikale Kurtosis 78,34 % von QE². Später vertikale RMS erhöht. Der nachträ
 
 *Übergang:* Eine Anomalie liefert noch keine verlässliche Restzeit.
 
-## 5 · RUL (4 min · Zhenning)
+## 5 · RUL (Folien 12–17 · Zhenning)
 
-Median-Baseline = Median der Trainingsendminuten − Alter (mind. null). Verlaufsabgleich = letzte fünf RMS-Paare → ähnlichste Historie je Trainingslager → Median ihrer vier Restzeiten. Je 596 gemeinsame Prognosen, lagergewichteter MAE.
+Median-Baseline = Median der Trainingsendminuten − Alter (mind. null). Verlaufsabgleich = letzte fünf RMS-Paare → ähnlichste Historie je Trainingslager → Median ihrer vier Restzeiten. Beide Verfahren nutzen 596 gemeinsame Prognosezeitpunkte. Die Hauptkennzahl ist der lagergewichtete MAE.
 
 ![MAE](../figures/final/rul_mae.png)
 
-37,79 → 32,93 min, ca. 12,9 % niedriger. Nur zwei von fünf Lagern verbessern sich. Bearing1_5 profitiert, Bearing1_4 verschlechtert sich.
+| Gewichtung | Median-Baseline [min] | RMS-Verlaufsabgleich [min] |
+| --- | ---: | ---: |
+| Fünf Lager gleich gewichtet | 37,79 | **32,93** |
+| 596 Prognosezeitpunkte gleich gewichtet | **31,14** | 34,94 |
+
+Der lagergewichtete MAE sinkt um ca. 12,9 %. Nur zwei von fünf Lagern verbessern sich; punktgewichtet liegt die Baseline vorn. Bearing1_5 profitiert am stärksten, hat aber nur 48 Prognosezeitpunkte. Bearing1_4 verschlechtert sich.
 
 [Alle fünf RUL-Verläufe](../figures/final/rul_trajectories.png)
 
 *Übergang:* Was hätten beide Methoden zu den Alarmzeitpunkten von Bearing1_2 prognostiziert?
 
-## 6 · Integrierter Fall (2 min · Haocheng)
+## 6 · Integrierter Fall (Folie 18 · Haocheng)
 
 | Ereignis | Minute | Tatsächliche RUL | Median | Verlauf |
 | --- | ---: | ---: | ---: | ---: |
@@ -79,9 +88,9 @@ Median-Baseline = Median der Trainingsendminuten − Alter (mind. null). Verlauf
 
 Früher Alarm bedeutet keine genaue RUL und keinen Nachweis des Schadensbeginns.
 
-## 7 · Fazit (1 min · Haocheng)
+## 7 · Fazit (Folien 19–20 · Haocheng)
 
-SOM und RMS liefern unterschiedliche Informationen. Kalibrierung reduziert frühe Auffälligkeiten, löst aber nicht alle Probleme. Verlaufsabgleich verbessert den mittleren Fehler, nicht jedes Lager. Fünf Lager, eine Betriebsbedingung und keine zeitpunktbezogenen Gesundheitslabels begrenzen die Übertragbarkeit. Inspektion und fachliche Diagnose bleiben nötig.
+SOM und RMS liefern unterschiedliche Informationen. Kalibrierung reduziert frühe Auffälligkeiten, löst aber nicht alle Probleme. Verlaufsabgleich verbessert den lagergewichteten MAE, nicht jedes Lager; punktgewichtet ist die Baseline besser. Fünf Lager, eine Betriebsbedingung und keine zeitpunktbezogenen Gesundheitslabels begrenzen die Übertragbarkeit. Inspektion und fachliche Diagnose bleiben nötig.
 
 ## Mögliche Rückfragen
 

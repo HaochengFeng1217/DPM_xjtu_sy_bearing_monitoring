@@ -5,7 +5,7 @@ HSBI · Wintersemester 2026/27 · Prof. Dr. Alexander Maier
 
 [English](final-report.md) · **Deutsch** · [中文](final-report.zh-CN.md)
 
-[Abschluss-Notebook](../notebooks/DPM_Final.ipynb) · [Präsentation (15 min)](presentation.de.md) · [Ergebnisdateien](../results/README.md)
+[Abschluss-Notebook](../notebooks/DPM_Final.ipynb) · [Präsentation (20 Folien, PPTX)](../presentation/DPM_XJTU_SY_Presentation.pptx) · [Präsentationsübersicht](presentation.de.md) · [Ergebnisdateien](../results/README.md)
 
 ## 1. Zielsetzung
 
@@ -100,13 +100,14 @@ Fünf Messungen erfassen einen kurzen Verlauf; die Fensterlänge ist eine feste 
 | Bearing1_3 | 154 | 31,29 | 11,74 |
 | Bearing1_4 | 118 | 18,50 | 62,12 |
 | Bearing1_5 | 48 | 88,50 | 16,58 |
-| **Gesamt** | **596** | **37,79** | **32,93** |
+| **Fünf Lager gleich gewichtet** | **596** | **37,79** | **32,93** |
+| **596 Prognosezeitpunkte gleich gewichtet** | **596** | **31,14** | **34,94** |
 
 ![MAE pro Testlager und insgesamt](../figures/final/rul_mae.png)
 
 ![RUL-Verläufe](../figures/final/rul_trajectories.png)
 
-Der durchschnittliche MAE sinkt um ca. 12,9 %, aber der Verlaufsabgleich ist nur bei zwei von fünf Lagern besser. Die Median-Baseline überschätzt die kurze Laufzeit von Bearing1_5; bei Bearing1_4 wächst der Fehler auf 62,12 min. Ähnliche RMS-Verläufe bedeuten nicht zwingend dieselbe Restzeit. Bei Bearing1_4 beträgt die Matching-Prognose selbst an der letzten Messung noch 47,5 Minuten. Die reale Endminute ist dem Modell bei der Prognose unbekannt; wir erzwingen daher keine Null am Testende.
+Der lagergewichtete MAE sinkt um ca. 12,9 %, aber der Verlaufsabgleich ist nur bei zwei von fünf Lagern besser. Werden alle Prognosezeitpunkte gleich gewichtet, ist dagegen die Median-Baseline besser (31,14 gegenüber 34,94 min). Bearing1_5 zeigt die größte Verbesserung, hat jedoch nur 48 der 596 Prognosezeitpunkte. Die Rangfolge hängt somit von der Gewichtung ab. Die Median-Baseline überschätzt die kurze Laufzeit von Bearing1_5; bei Bearing1_4 wächst der Fehler auf 62,12 min. Ähnliche RMS-Verläufe bedeuten nicht zwingend dieselbe Restzeit. Bei Bearing1_4 beträgt die Matching-Prognose selbst an der letzten Messung noch 47,5 Minuten. Die reale Endminute ist dem Modell bei der Prognose unbekannt; wir erzwingen daher keine Null am Testende.
 
 ### Retrospektive Fehleranalyse nach Phasen
 
@@ -146,7 +147,7 @@ An beiden Alarmzeitpunkten unterschätzen beide RUL-Verfahren die beobachtete Re
 
 ## 7. Herausforderungen, Limitationen und Fazit
 
-Die drei Beiträge nutzen dieselben Lageraufteilungen und lassen sich zu einem zusammenhängenden Fall verbinden. Die einfache RMS-Baseline ist interpretierbar, SOM nutzt zusätzliche Schwingungsmerkmale, und der RUL-Verlaufsabgleich verbessert den mittleren Fehler. Die Analyse der schlechten Ergebnisse ist genauso wichtig: überempfindliche SOM, fehlender bestätigter Alarm bei Bearing1_4 sowie stark unterschiedliche RUL-Fehler.
+Die drei Beiträge nutzen dieselben Lageraufteilungen und lassen sich zu einem zusammenhängenden Fall verbinden. Die einfache RMS-Baseline ist interpretierbar, SOM nutzt zusätzliche Schwingungsmerkmale, und der RUL-Verlaufsabgleich senkt den mittleren Fehler bei gleicher Gewichtung der fünf Testlager. Die Analyse der schlechten Ergebnisse ist genauso wichtig: überempfindliche SOM, fehlender bestätigter Alarm bei Bearing1_4 sowie stark unterschiedliche RUL-Fehler.
 
 - Nur fünf Lager und eine Betriebsbedingung; keine gesicherte Übertragbarkeit auf andere Lasten oder Drehzahlen.
 - Kein unabhängiger Nachweis der anfänglichen Gesundheit oder des Schadensbeginns, daher keine echte Fehlalarmrate.

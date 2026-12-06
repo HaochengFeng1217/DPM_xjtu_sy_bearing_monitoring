@@ -5,7 +5,7 @@ HSBI · Diagnostics and Predictive Maintenance · Winter semester 2026/27
 
 **English** · [Deutsch (full report)](final-report.de.md) · [中文](final-report.zh-CN.md)
 
-[Executable final notebook (German)](../notebooks/DPM_Final.ipynb) · [15-minute presentation (German)](presentation.de.md) · [Result files](../results/README.md)
+[Executable final notebook (German)](../notebooks/DPM_Final.ipynb) · [Presentation (20 slides, PPTX)](../presentation/DPM_XJTU_SY_Presentation.pptx) · [Presentation overview (German)](presentation.de.md) · [Result files](../results/README.md)
 
 ## CRISP-DM and data — Haocheng Feng
 
@@ -46,11 +46,12 @@ The median baseline predicts the median of the training endpoints minus age, cli
 | Bearing1_3 | 154 | 31.29 | 11.74 |
 | Bearing1_4 | 118 | 18.50 | 62.12 |
 | Bearing1_5 | 48 | 88.50 | 16.58 |
-| **Overall** | **596** | **37.79** | **32.93** |
+| **Five bearings equally weighted** | **596** | **37.79** | **32.93** |
+| **596 prediction times equally weighted** | **596** | **31.14** | **34.94** |
 
 ![RUL error comparison](../figures/final/rul_mae.png)
 
-The equal-bearing MAE decreases 12.9%, but matching improves only two out of five bearings. Similar RMS trajectories need not imply similar remaining lifetimes.
+The equal-bearing MAE decreases 12.9%, but matching improves only two out of five bearings. With equal weighting of all prediction times, the median baseline performs better (31.14 vs. 34.94 min). Bearing1_5 has the largest improvement but contributes only 48 of 596 prediction times. The method ranking depends on the weighting. Similar RMS trajectories need not imply similar remaining lifetimes.
 
 [All five RUL curves](../figures/final/rul_trajectories.png) · [Phase errors](../results/rul_phase_mae.csv)
 

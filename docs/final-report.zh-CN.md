@@ -5,7 +5,7 @@ HSBI · 诊断与预测性维护 · 2026/27 冬季学期
 
 [English](final-report.md) · [Deutsch（完整报告）](final-report.de.md) · **中文**
 
-[最终可运行 Notebook（德语）](../notebooks/DPM_Final.ipynb) · [15 分钟德语展示](presentation.de.md) · [全部结果与文件](../results/README.md)
+[最终可运行 Notebook（德语）](../notebooks/DPM_Final.ipynb) · [最终 PPT（20 页，德语）](../presentation/DPM_XJTU_SY_Presentation.pptx) · [演讲概览](presentation.de.md) · [全部结果与文件](../results/README.md)
 
 ## CRISP-DM 与数据——Haocheng Feng
 
@@ -46,11 +46,12 @@ RMS 用训练轴承各自前十次参考观测确定各方向阈值：均值加�
 | Bearing1_3 | 154 | 31.29 | 11.74 |
 | Bearing1_4 | 118 | 18.50 | 62.12 |
 | Bearing1_5 | 48 | 88.50 | 16.58 |
-| **总体** | **596** | **37.79** | **32.93** |
+| **五只轴承等权** | **596** | **37.79** | **32.93** |
+| **596 个预测时点等权** | **596** | **31.14** | **34.94** |
 
 ![RUL 误差](../figures/final/rul_mae.png)
 
-五只轴承等权的总体 MAE 降低约 12.9%，但匹配法只在两只轴承上更好。相似的 RMS 不一定意味着相似的剩余寿命。
+五只轴承等权 MAE 降低约 12.9%，但匹配法只在两只轴承上更好。若 596 个预测时点等权，中位数基线表现更好（31.14 对比 34.94 分钟）。Bearing1_5 改善最大，但仅占 48 个预测时点。因此方法排名取决于加权规则。相似的 RMS 不一定意味着相似的剩余寿命。
 
 [五只轴承的预测轨迹](../figures/final/rul_trajectories.png) · [各阶段误差](../results/rul_phase_mae.csv)
 
